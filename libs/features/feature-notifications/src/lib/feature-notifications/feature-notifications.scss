@@ -1,0 +1,360 @@
+// Notifications Center Component Styles
+// Using BEM naming convention with .notifications prefix
+// Includes full dark mode support
+
+.notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px;
+
+  // Header Section
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1e1e2d;
+  }
+
+  // Filter Tabs
+  &__filters {
+    display: flex;
+    gap: 8px;
+    padding: 4px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #f1f1f4;
+  }
+
+  &__filter {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #78829d;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 120ms ease;
+
+    &:hover {
+      color: #4b5675;
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    &--active {
+      color: #1e1e2d;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+      &:hover {
+        color: #1e1e2d;
+        background: #fff;
+      }
+    }
+  }
+
+  &__filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: #6366f1;
+    border-radius: 10px;
+  }
+
+  // Notification List
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // Notification Item
+  &__item {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 120ms ease;
+
+    &:hover {
+      border-color: #e1e3e9;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    &--unread {
+      background: #fafbfd;
+      border-color: #e8eaf0;
+    }
+  }
+
+  // Icon
+  &__icon-wrapper {
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+
+  // Content
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__content-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  &__content-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1e1e2d;
+  }
+
+  &__time {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: #99a1b7;
+  }
+
+  &__message {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4b5675;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  // Unread Indicator
+  &__unread-dot {
+    position: absolute;
+    top: 20px;
+    right: 16px;
+    width: 8px;
+    height: 8px;
+    background: #6366f1;
+    border-radius: 50%;
+  }
+
+  // Empty State
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 24px;
+    text-align: center;
+    color: #99a1b7;
+
+    ds-icon {
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+  }
+
+  &__empty-title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #4b5675;
+  }
+
+  &__empty-message {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #78829d;
+    max-width: 400px;
+  }
+}
+
+// Dark Mode
+:host-context([data-theme='dark']) {
+  .notifications {
+    &__title {
+      color: #f5f5f5;
+    }
+
+    &__filters {
+      background: #15161b;
+      border-color: #2a2b32;
+    }
+
+    &__filter {
+      color: #9a9cae;
+
+      &:hover {
+        color: #f5f5f5;
+        background: rgba(99, 102, 241, 0.15);
+      }
+
+      &--active {
+        color: #f5f5f5;
+        background: #1f2028;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+        &:hover {
+          color: #f5f5f5;
+          background: #1f2028;
+        }
+      }
+    }
+
+    &__filter-count {
+      background: #6366f1;
+    }
+
+    &__item {
+      background: #1b1c22;
+      border-color: #2a2b32;
+
+      &:hover {
+        border-color: #3a3b42;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      &:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      }
+
+      &--unread {
+        background: #1f2028;
+        border-color: #2f3038;
+      }
+    }
+
+    &__content-title {
+      color: #f5f5f5;
+    }
+
+    &__time {
+      color: #636674;
+    }
+
+    &__message {
+      color: #9a9cae;
+    }
+
+    &__unread-dot {
+      background: #6366f1;
+    }
+
+    &__empty {
+      color: #636674;
+    }
+
+    &__empty-title {
+      color: #9a9cae;
+    }
+
+    &__empty-message {
+      color: #636674;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .notifications {
+    padding: 24px 16px;
+
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__filter {
+      font-size: 13px;
+      padding: 7px 12px;
+    }
+
+    &__item {
+      padding: 14px;
+      gap: 12px;
+    }
+
+    &__icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    &__content-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    &__content-title {
+      font-size: 14px;
+    }
+
+    &__message {
+      font-size: 13px;
+    }
+
+    &__time {
+      font-size: 12px;
+    }
+
+    &__unread-dot {
+      top: 16px;
+      right: 14px;
+    }
+  }
+}

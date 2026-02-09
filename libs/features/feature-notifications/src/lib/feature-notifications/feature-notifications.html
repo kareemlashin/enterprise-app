@@ -1,1 +1,118 @@
-<p>FeatureNotifications works!</p>
+<div class="notifications">
+  <!-- Header -->
+  <div class="notifications__header">
+    <div class="notifications__header-left">
+      <h1 class="notifications__title">Notifications</h1>
+      @if (unreadCount() > 0) {
+        <ds-badge [variant]="'primary'" [count]="unreadCount()" />
+      }
+    </div>
+
+    @if (unreadCount() > 0) {
+      <ds-button
+        [variant]="'ghost'"
+        [size]="'sm'"
+        (clicked)="markAllRead()"
+      >
+        Mark all as read
+      </ds-button>
+    }
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="notifications__filters">
+    <button
+      class="notifications__filter"
+      [class.notifications__filter--active]="activeFilter() === 'all'"
+      (click)="toggleFilter('all')"
+      type="button"
+    >
+      All
+    </button>
+    <button
+      class="notifications__filter"
+      [class.notifications__filter--active]="activeFilter() === 'unread'"
+      (click)="toggleFilter('unread')"
+      type="button"
+    >
+      Unread
+      @if (unreadCount() > 0) {
+        <span class="notifications__filter-count">{{ unreadCount() }}</span>
+      }
+    </button>
+    <button
+      class="notifications__filter"
+      [class.notifications__filter--active]="activeFilter() === 'read'"
+      (click)="toggleFilter('read')"
+      type="button"
+    >
+      Read
+    </button>
+  </div>
+
+  <!-- Notification List -->
+  <div class="notifications__list">
+    @if (filteredNotifications().length === 0) {
+      <!-- Empty State -->
+      <div class="notifications__empty">
+        <ds-icon [name]="'bell'" [size]="'xl'" />
+        <h3 class="notifications__empty-title">No notifications</h3>
+        <p class="notifications__empty-message">
+          @if (activeFilter() === 'all') {
+            You're all caught up! No notifications to show.
+          } @else if (activeFilter() === 'unread') {
+            You have no unread notifications.
+          } @else {
+            You have no read notifications.
+          }
+        </p>
+      </div>
+    } @else {
+      <!-- Notification Items -->
+      @for (notification of filteredNotifications(); track notification.id) {
+        <div
+          class="notifications__item"
+          [class.notifications__item--unread]="!notification.read"
+          (click)="handleNotificationClick(notification)"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="notification.title"
+        >
+          <!-- Type Icon -->
+          <div class="notifications__icon-wrapper">
+            <div
+              class="notifications__icon"
+              [style.background-color]="getTypeColor(notification.type)"
+            >
+              <ds-icon
+                [name]="getTypeIcon(notification.type)"
+                [size]="'sm'"
+                [color]="'#ffffff'"
+              />
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="notifications__content">
+            <div class="notifications__content-header">
+              <h4 class="notifications__content-title">
+                {{ notification.title }}
+              </h4>
+              <span class="notifications__time">
+                {{ getTimeAgo(notification.createdAt) }}
+              </span>
+            </div>
+            <p class="notifications__message">
+              {{ notification.message }}
+            </p>
+          </div>
+
+          <!-- Unread Indicator -->
+          @if (!notification.read) {
+            <div class="notifications__unread-dot"></div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>
