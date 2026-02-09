@@ -1,0 +1,129 @@
+<div class="audit-log">
+  <!-- Header -->
+  <div class="audit-log__header">
+    <div>
+      <h1 class="audit-log__title">Audit Log</h1>
+    </div>
+    <button class="audit-log__export-btn" (click)="exportLogs()">
+      <span class="audit-log__export-icon">↓</span>
+      Export
+    </button>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="audit-log__filters">
+    <div class="filter-group">
+      <input
+        type="text"
+        class="filter-input"
+        placeholder="Search by user, resource, or IP..."
+        [value]="searchQuery()"
+        (input)="onSearchChange($any($event.target).value)"
+      />
+    </div>
+
+    <div class="filter-group">
+      <select
+        class="filter-select"
+        [value]="selectedAction()"
+        (change)="onActionChange($any($event.target).value)"
+      >
+        @for (type of actionTypes; track type.value) {
+          <option [value]="type.value">{{ type.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-group filter-group--date">
+      <input
+        type="date"
+        class="filter-input filter-input--date"
+        placeholder="From"
+        [value]="dateFrom()"
+        (input)="onDateFromChange($any($event.target).value)"
+      />
+      <span class="filter-separator">to</span>
+      <input
+        type="date"
+        class="filter-input filter-input--date"
+        placeholder="To"
+        [value]="dateTo()"
+        (input)="onDateToChange($any($event.target).value)"
+      />
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="audit-log__table-wrapper">
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>User</th>
+          <th>Action</th>
+          <th>Resource</th>
+          <th>Details</th>
+          <th>IP Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (paginatedLogs().length === 0) {
+          <tr>
+            <td colspan="6" class="audit-table__empty">
+              No audit logs found matching your filters.
+            </td>
+          </tr>
+        }
+        @for (log of paginatedLogs(); track log.id) {
+          <tr>
+            <td class="audit-table__cell audit-table__cell--time">
+              {{ formatTimestamp(log.createdAt) }}
+            </td>
+            <td class="audit-table__cell audit-table__cell--user">
+              {{ log.userName }}
+            </td>
+            <td class="audit-table__cell audit-table__cell--action">
+              <span [class]="getActionBadgeClass(log.action)">
+                {{ getActionLabel(log.action) }}
+              </span>
+            </td>
+            <td class="audit-table__cell audit-table__cell--resource">
+              {{ log.resource }}
+            </td>
+            <td class="audit-table__cell audit-table__cell--details">
+              {{ log.details }}
+            </td>
+            <td class="audit-table__cell audit-table__cell--ip">
+              {{ log.ipAddress }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  @if (totalItems() > 0) {
+    <div class="audit-log__pagination">
+      <div class="pagination-info">
+        Showing {{ startItem() }}-{{ endItem() }} of {{ totalItems() }}
+      </div>
+      <div class="pagination-controls">
+        <button
+          class="pagination-btn"
+          [disabled]="!canGoPrevious()"
+          (click)="goToPrevious()"
+        >
+          ← Previous
+        </button>
+        <button
+          class="pagination-btn"
+          [disabled]="!canGoNext()"
+          (click)="goToNext()"
+        >
+          Next →
+        </button>
+      </div>
+    </div>
+  }
+</div>

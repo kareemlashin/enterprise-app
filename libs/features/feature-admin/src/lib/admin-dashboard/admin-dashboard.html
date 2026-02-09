@@ -1,0 +1,74 @@
+<div class="admin-dashboard">
+  <!-- Header -->
+  <div class="admin-dashboard__header">
+    <div>
+      <h1 class="admin-dashboard__title">Administration</h1>
+      <p class="admin-dashboard__subtitle">System overview and management</p>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="admin-dashboard__stats">
+    @for (stat of stats(); track stat.label) {
+      <div class="stat-card">
+        <div class="stat-card__icon">
+          <i class="stat-card__icon-placeholder">{{ stat.icon.charAt(0).toUpperCase() }}</i>
+        </div>
+        <div class="stat-card__content">
+          <div class="stat-card__value">{{ stat.value }}</div>
+          <div class="stat-card__label">{{ stat.label }}</div>
+          <div class="stat-card__trend" [class.stat-card__trend--up]="stat.trendDirection === 'up'" [class.stat-card__trend--down]="stat.trendDirection === 'down'">
+            {{ stat.trend }}
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Content Grid -->
+  <div class="admin-dashboard__grid">
+    <!-- Recent Activity -->
+    <div class="admin-dashboard__section">
+      <div class="section-card">
+        <div class="section-card__header">
+          <h2 class="section-card__title">Recent Activity</h2>
+          <a routerLink="/admin/audit" class="section-card__link">View all</a>
+        </div>
+        <div class="section-card__content">
+          <div class="activity-list">
+            @for (item of recentActivity(); track item.id) {
+              <div class="activity-item">
+                <div class="activity-item__icon">
+                  <i class="activity-item__icon-placeholder">{{ item.icon.charAt(0).toUpperCase() }}</i>
+                </div>
+                <div class="activity-item__content">
+                  <div class="activity-item__message">{{ item.message }}</div>
+                  <div class="activity-item__timestamp">{{ item.timestamp }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="admin-dashboard__section">
+      <div class="section-card">
+        <div class="section-card__header">
+          <h2 class="section-card__title">Quick Actions</h2>
+        </div>
+        <div class="section-card__content">
+          <div class="quick-actions">
+            @for (action of quickActions(); track action.label) {
+              <button class="quick-action-btn" [routerLink]="action.route">
+                <span class="quick-action-btn__icon">{{ action.icon.charAt(0).toUpperCase() }}</span>
+                <span class="quick-action-btn__label">{{ action.label }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

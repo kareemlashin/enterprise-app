@@ -1,0 +1,145 @@
+<div class="system-config">
+  <!-- Header -->
+  <div class="system-config__header">
+    <h1 class="system-config__title">System Configuration</h1>
+  </div>
+
+  <!-- Feature Flags Section -->
+  <div class="config-section">
+    <div class="config-section__header">
+      <h2 class="config-section__title">Feature Flags</h2>
+      <p class="config-section__description">
+        Enable or disable system features
+      </p>
+    </div>
+    <div class="config-section__content">
+      <div class="feature-flags">
+        @for (flag of featureFlags(); track flag.id) {
+          <div class="feature-flag">
+            <div class="feature-flag__info">
+              <div class="feature-flag__label">{{ flag.label }}</div>
+              <div class="feature-flag__description">{{ flag.description }}</div>
+            </div>
+            <label class="toggle">
+              <input
+                type="checkbox"
+                [checked]="flag.enabled"
+                (change)="toggleFeature(flag.id)"
+                class="toggle__input"
+              />
+              <span class="toggle__slider"></span>
+            </label>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Settings Section -->
+  <div class="config-section">
+    <div class="config-section__header">
+      <h2 class="config-section__title">Email Settings</h2>
+      <p class="config-section__description">
+        Configure SMTP and email delivery
+      </p>
+    </div>
+    <div class="config-section__content">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label">SMTP Host</label>
+          <input
+            type="text"
+            class="form-input"
+            [value]="emailSettings().smtpHost"
+            (input)="updateEmailSettings('smtpHost', $any($event.target).value)"
+            placeholder="smtp.example.com"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">SMTP Port</label>
+          <input
+            type="number"
+            class="form-input"
+            [value]="emailSettings().smtpPort"
+            (input)="updateEmailSettings('smtpPort', +$any($event.target).value)"
+            placeholder="587"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Sender Email</label>
+          <input
+            type="email"
+            class="form-input"
+            [value]="emailSettings().senderEmail"
+            (input)="updateEmailSettings('senderEmail', $any($event.target).value)"
+            placeholder="noreply@example.com"
+          />
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Sender Name</label>
+          <input
+            type="text"
+            class="form-input"
+            [value]="emailSettings().senderName"
+            (input)="updateEmailSettings('senderName', $any($event.target).value)"
+            placeholder="Enterprise App"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maintenance Section -->
+  <div class="config-section">
+    <div class="config-section__header">
+      <h2 class="config-section__title">Maintenance</h2>
+      <p class="config-section__description">
+        Configure maintenance mode settings
+      </p>
+    </div>
+    <div class="config-section__content">
+      <div class="form-field">
+        <label class="form-label">Maintenance Message</label>
+        <textarea
+          class="form-textarea"
+          rows="4"
+          [value]="maintenanceSettings().message"
+          (input)="updateMaintenanceSettings('message', $any($event.target).value)"
+          placeholder="Enter maintenance message to display to users"
+        ></textarea>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label">Scheduled Maintenance Time</label>
+        <input
+          type="datetime-local"
+          class="form-input"
+          [value]="maintenanceSettings().scheduledTime"
+          (input)="updateMaintenanceSettings('scheduledTime', $any($event.target).value)"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Button -->
+  <div class="system-config__actions">
+    @if (saveSuccess()) {
+      <div class="success-message">
+        Configuration saved successfully!
+      </div>
+    }
+    <button
+      class="save-btn"
+      [disabled]="isSaving()"
+      (click)="saveConfiguration()"
+    >
+      @if (isSaving()) {
+        <span class="save-btn__spinner">⟳</span>
+      }
+      {{ isSaving() ? 'Saving...' : 'Save Configuration' }}
+    </button>
+  </div>
+</div>
