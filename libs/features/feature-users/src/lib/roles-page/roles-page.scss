@@ -1,0 +1,521 @@
+:host {
+  display: block;
+  padding: 2rem;
+}
+
+.roles-page {
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  &__header-title {
+    flex: 1;
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0 0 0.25rem 0;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0;
+  }
+
+  &__add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    background: #6366f1;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 150ms;
+
+    &:hover {
+      background: #4f46e5;
+    }
+
+    &:active {
+      background: #4338ca;
+    }
+  }
+
+  &__add-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  &__roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  &__role-card {
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: all 150ms;
+
+    &:hover {
+      border-color: #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  &__role-header {
+    margin-bottom: 1.25rem;
+  }
+
+  &__role-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__role-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    text-transform: capitalize;
+    margin: 0;
+  }
+
+  &__system-badge {
+    display: inline-flex;
+    padding: 0.25rem 0.5rem;
+    background: rgba(99, 102, 241, 0.1);
+    color: #6366f1;
+    border-radius: 4px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__role-description {
+    font-size: 0.8125rem;
+    color: #78829d;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  &__role-stats {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__role-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__role-stat-icon {
+    width: 16px;
+    height: 16px;
+    color: #99a1b7;
+  }
+
+  &__role-stat-value {
+    font-size: 0.8125rem;
+    color: #4b5675;
+    font-weight: 500;
+  }
+
+  &__role-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__role-action-btn {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    background: #f9f9f9;
+    border: 1px solid #f1f1f4;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #4b5675;
+    cursor: pointer;
+    transition: all 150ms;
+
+    &:hover {
+      background: #fff;
+      border-color: #6366f1;
+      color: #6366f1;
+    }
+
+    &--delete {
+      color: #f1416c;
+
+      &:hover {
+        background: rgba(241, 65, 108, 0.1);
+        border-color: #f1416c;
+        color: #f1416c;
+      }
+    }
+  }
+
+  &__matrix-section {
+    margin-top: 3rem;
+  }
+
+  &__matrix-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0 0 0.25rem 0;
+  }
+
+  &__matrix-subtitle {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0 0 1.5rem 0;
+  }
+
+  &__matrix-wrapper {
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  &__matrix {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__matrix-thead {
+    background: #fff;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__matrix-th {
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #99a1b7;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #f1f1f4;
+
+    &--permission {
+      width: 35%;
+      min-width: 250px;
+    }
+
+    &--role {
+      text-align: center;
+      width: auto;
+      min-width: 120px;
+    }
+  }
+
+  &__role-header-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  &__role-header-name {
+    text-transform: capitalize;
+    font-size: 0.75rem;
+  }
+
+  &__role-header-icon {
+    width: 12px;
+    height: 12px;
+    color: #6366f1;
+  }
+
+  &__matrix-tbody {
+    background: #fff;
+  }
+
+  &__matrix-module-row {
+    background: #f9f9f9;
+  }
+
+  &__matrix-module-header {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__matrix-row {
+    transition: background 150ms;
+
+    &:hover {
+      background: #f9f9f9;
+    }
+  }
+
+  &__matrix-td {
+    padding: 1rem;
+    border-bottom: 1px solid #f9f9f9;
+
+    &--permission {
+      width: 35%;
+    }
+
+    &--checkbox {
+      text-align: center;
+      width: auto;
+    }
+  }
+
+  &__permission-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__permission-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e1e2d;
+  }
+
+  &__permission-desc {
+    font-size: 0.75rem;
+    color: #78829d;
+  }
+
+  &__checkbox-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+  }
+
+  &__checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .roles-page__checkbox-custom {
+      background: #6366f1;
+      border-color: #6366f1;
+
+      &::after {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    &:focus + .roles-page__checkbox-custom {
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+  }
+
+  &__checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff;
+    transition: all 150ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 5px;
+      height: 9px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) scale(0);
+      opacity: 0;
+      transition: all 150ms;
+    }
+
+    &:hover {
+      border-color: #6366f1;
+    }
+  }
+}
+
+// Dark mode
+:host-context([data-theme='dark']) {
+  .roles-page {
+    &__title {
+      color: #f5f5f5;
+    }
+
+    &__subtitle {
+      color: #9a9cae;
+    }
+
+    &__add-btn {
+      background: #6366f1;
+
+      &:hover {
+        background: #4f46e5;
+      }
+
+      &:active {
+        background: #4338ca;
+      }
+    }
+
+    &__role-card {
+      background: #1b1c22;
+      border-color: #2a2b32;
+
+      &:hover {
+        border-color: #636674;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    &__role-name {
+      color: #f5f5f5;
+    }
+
+    &__system-badge {
+      background: rgba(99, 102, 241, 0.15);
+      color: #6366f1;
+    }
+
+    &__role-description {
+      color: #9a9cae;
+    }
+
+    &__role-stats {
+      border-bottom-color: #2a2b32;
+    }
+
+    &__role-stat-icon {
+      color: #636674;
+    }
+
+    &__role-stat-value {
+      color: #9a9cae;
+    }
+
+    &__role-action-btn {
+      background: #1f2028;
+      border-color: #2a2b32;
+      color: #9a9cae;
+
+      &:hover {
+        background: #15161b;
+        border-color: #6366f1;
+        color: #6366f1;
+      }
+
+      &--delete {
+        color: #f1416c;
+
+        &:hover {
+          background: rgba(241, 65, 108, 0.15);
+          border-color: #f1416c;
+          color: #f1416c;
+        }
+      }
+    }
+
+    &__matrix-title {
+      color: #f5f5f5;
+    }
+
+    &__matrix-subtitle {
+      color: #9a9cae;
+    }
+
+    &__matrix-wrapper {
+      background: #1b1c22;
+      border-color: #2a2b32;
+    }
+
+    &__matrix-thead {
+      background: #1b1c22;
+      border-bottom-color: #2a2b32;
+    }
+
+    &__matrix-th {
+      color: #636674;
+      border-bottom-color: #2a2b32;
+    }
+
+    &__role-header-icon {
+      color: #6366f1;
+    }
+
+    &__matrix-tbody {
+      background: #1b1c22;
+    }
+
+    &__matrix-module-row {
+      background: #1f2028;
+    }
+
+    &__matrix-module-header {
+      color: #f5f5f5;
+      border-bottom-color: #2a2b32;
+    }
+
+    &__matrix-row {
+      &:hover {
+        background: #15161b;
+      }
+    }
+
+    &__matrix-td {
+      border-bottom-color: #1f2028;
+    }
+
+    &__permission-name {
+      color: #f5f5f5;
+    }
+
+    &__permission-desc {
+      color: #9a9cae;
+    }
+
+    &__checkbox-custom {
+      background: #1b1c22;
+      border-color: #636674;
+
+      &:hover {
+        border-color: #6366f1;
+      }
+    }
+
+    &__checkbox:checked + &__checkbox-custom {
+      background: #6366f1;
+      border-color: #6366f1;
+    }
+
+    &__checkbox:focus + &__checkbox-custom {
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+  }
+}

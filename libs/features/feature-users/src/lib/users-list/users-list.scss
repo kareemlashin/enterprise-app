@@ -1,0 +1,588 @@
+:host {
+  display: block;
+  padding: 2rem;
+}
+
+.users-list {
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+
+  &__header-title {
+    flex: 1;
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0 0 0.25rem 0;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0;
+  }
+
+  &__add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    background: #6366f1;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 150ms;
+
+    &:hover {
+      background: #4f46e5;
+    }
+
+    &:active {
+      background: #4338ca;
+    }
+  }
+
+  &__add-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  &__filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__search-wrapper {
+    position: relative;
+    flex: 1;
+    max-width: 320px;
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #99a1b7;
+    pointer-events: none;
+  }
+
+  &__search {
+    width: 100%;
+    height: 40px;
+    padding: 0 0.875rem 0 2.5rem;
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    color: #1e1e2d;
+    transition: border-color 150ms;
+
+    &::placeholder {
+      color: #99a1b7;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+  }
+
+  &__filter {
+    height: 40px;
+    padding: 0 2.5rem 0 0.875rem;
+    background: #fff url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%2399a1b7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+    border: 1px solid #f1f1f4;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    color: #4b5675;
+    cursor: pointer;
+    appearance: none;
+    transition: border-color 150ms;
+
+    &:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+  }
+
+  &__table-wrapper {
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__thead {
+    background: #fff;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__th {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #99a1b7;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #f1f1f4;
+
+    &--checkbox {
+      width: 48px;
+      padding-left: 1.5rem;
+    }
+
+    &--actions {
+      width: 100px;
+      text-align: center;
+    }
+  }
+
+  &__tbody {
+    background: #fff;
+  }
+
+  &__tr {
+    transition: background 150ms;
+
+    &:hover {
+      background: #f9f9f9;
+    }
+  }
+
+  &__td {
+    padding: 1rem;
+    font-size: 0.8125rem;
+    color: #4b5675;
+    border-bottom: 1px solid #f9f9f9;
+
+    &--checkbox {
+      width: 48px;
+      padding-left: 1.5rem;
+    }
+
+    &--actions {
+      text-align: center;
+    }
+  }
+
+  &__checkbox {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    cursor: pointer;
+    accent-color: #6366f1;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &__user-info {
+    min-width: 0;
+  }
+
+  &__user-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e1e2d;
+    margin-bottom: 0.125rem;
+  }
+
+  &__user-email {
+    font-size: 0.75rem;
+    color: #78829d;
+  }
+
+  &__roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  &__role-badge {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    background: #f9f9f9;
+    border: 1px solid #f1f1f4;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: #4b5675;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+
+  &__status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+
+    &--active {
+      background: rgba(23, 198, 83, 0.1);
+      color: #17c653;
+    }
+
+    &--inactive {
+      background: rgba(120, 130, 157, 0.1);
+      color: #78829d;
+    }
+
+    &--suspended {
+      background: rgba(241, 65, 108, 0.1);
+      color: #f1416c;
+    }
+
+    &--pending {
+      background: rgba(245, 158, 11, 0.1);
+      color: #f59e0b;
+    }
+  }
+
+  &__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &__date {
+    font-size: 0.8125rem;
+    color: #78829d;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  &__action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #78829d;
+    cursor: pointer;
+    transition: all 150ms;
+    text-decoration: none;
+
+    &:hover {
+      background: #f9f9f9;
+      color: #6366f1;
+    }
+
+    &--delete {
+      &:hover {
+        background: rgba(241, 65, 108, 0.1);
+        color: #f1416c;
+      }
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__empty {
+    padding: 3rem 1rem;
+    text-align: center;
+  }
+
+  &__empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__empty-icon {
+    width: 48px;
+    height: 48px;
+    color: #d1d5db;
+  }
+
+  &__empty-text {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0;
+  }
+
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+  }
+
+  &__pagination-info {
+    font-size: 0.8125rem;
+    color: #78829d;
+  }
+
+  &__pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  &__page-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.5rem;
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    color: #4b5675;
+    cursor: pointer;
+    transition: all 150ms;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover:not(:disabled) {
+      background: #f9f9f9;
+      border-color: #6366f1;
+      color: #6366f1;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &--active {
+      background: #6366f1;
+      border-color: #6366f1;
+      color: #fff;
+
+      &:hover {
+        background: #4f46e5;
+        border-color: #4f46e5;
+      }
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__page-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    color: #99a1b7;
+    font-size: 0.875rem;
+  }
+}
+
+// Dark mode
+:host-context([data-theme='dark']) {
+  .users-list {
+    &__title {
+      color: #f5f5f5;
+    }
+
+    &__subtitle {
+      color: #9a9cae;
+    }
+
+    &__add-btn {
+      background: #6366f1;
+
+      &:hover {
+        background: #4f46e5;
+      }
+
+      &:active {
+        background: #4338ca;
+      }
+    }
+
+    &__search {
+      background: #1b1c22;
+      border-color: #2a2b32;
+      color: #f5f5f5;
+
+      &::placeholder {
+        color: #636674;
+      }
+
+      &:focus {
+        border-color: #6366f1;
+      }
+    }
+
+    &__search-icon {
+      color: #636674;
+    }
+
+    &__filter {
+      background: #1b1c22 url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%23636674' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+      border-color: #2a2b32;
+      color: #9a9cae;
+
+      &:focus {
+        border-color: #6366f1;
+      }
+    }
+
+    &__table-wrapper {
+      background: #1b1c22;
+      border-color: #2a2b32;
+    }
+
+    &__thead {
+      background: #1b1c22;
+      border-bottom-color: #2a2b32;
+    }
+
+    &__th {
+      color: #636674;
+      border-bottom-color: #2a2b32;
+    }
+
+    &__tbody {
+      background: #1b1c22;
+    }
+
+    &__tr {
+      &:hover {
+        background: #15161b;
+      }
+    }
+
+    &__td {
+      color: #9a9cae;
+      border-bottom-color: #1f2028;
+    }
+
+    &__checkbox {
+      border-color: #636674;
+      accent-color: #6366f1;
+    }
+
+    &__user-name {
+      color: #f5f5f5;
+    }
+
+    &__user-email {
+      color: #9a9cae;
+    }
+
+    &__role-badge {
+      background: #1f2028;
+      border-color: #2a2b32;
+      color: #9a9cae;
+    }
+
+    &__date {
+      color: #9a9cae;
+    }
+
+    &__action-btn {
+      color: #9a9cae;
+
+      &:hover {
+        background: #1f2028;
+        color: #6366f1;
+      }
+
+      &--delete {
+        &:hover {
+          background: rgba(241, 65, 108, 0.15);
+          color: #f1416c;
+        }
+      }
+    }
+
+    &__empty-icon {
+      color: #636674;
+    }
+
+    &__empty-text {
+      color: #9a9cae;
+    }
+
+    &__pagination-info {
+      color: #9a9cae;
+    }
+
+    &__page-btn {
+      background: #1b1c22;
+      border-color: #2a2b32;
+      color: #9a9cae;
+
+      &:hover:not(:disabled) {
+        background: #1f2028;
+        border-color: #6366f1;
+        color: #6366f1;
+      }
+
+      &--active {
+        background: #6366f1;
+        border-color: #6366f1;
+        color: #fff;
+
+        &:hover {
+          background: #4f46e5;
+          border-color: #4f46e5;
+        }
+      }
+    }
+
+    &__page-ellipsis {
+      color: #636674;
+    }
+  }
+}

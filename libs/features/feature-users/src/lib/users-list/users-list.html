@@ -1,0 +1,182 @@
+<div class="users-list">
+  <!-- Header -->
+  <div class="users-list__header">
+    <div class="users-list__header-title">
+      <h1 class="users-list__title">Users</h1>
+      <p class="users-list__subtitle">Manage user accounts and permissions</p>
+    </div>
+    <button class="users-list__add-btn">
+      <svg class="users-list__add-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 3.33334V12.6667M3.33333 8H12.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Add User
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="users-list__filters">
+    <div class="users-list__search-wrapper">
+      <svg class="users-list__search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 14L11.1 11.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <input
+        type="text"
+        class="users-list__search"
+        placeholder="Search users..."
+        [value]="searchTerm()"
+        (input)="onSearchChange($event)"
+      />
+    </div>
+
+    <select class="users-list__filter" [value]="selectedRole()" (change)="onRoleChange($event)">
+      <option value="all">All Roles</option>
+      <option value="admin">Admin</option>
+      <option value="editor">Editor</option>
+      <option value="user">User</option>
+      <option value="viewer">Viewer</option>
+    </select>
+
+    <select class="users-list__filter" [value]="selectedStatus()" (change)="onStatusChange($event)">
+      <option value="all">All Status</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+      <option value="suspended">Suspended</option>
+      <option value="pending">Pending</option>
+    </select>
+  </div>
+
+  <!-- Table -->
+  <div class="users-list__table-wrapper">
+    <table class="users-list__table">
+      <thead class="users-list__thead">
+        <tr>
+          <th class="users-list__th users-list__th--checkbox">
+            <input
+              type="checkbox"
+              class="users-list__checkbox"
+              [checked]="isAllSelected()"
+              (change)="toggleAllUsers()"
+            />
+          </th>
+          <th class="users-list__th">User</th>
+          <th class="users-list__th">Role</th>
+          <th class="users-list__th">Status</th>
+          <th class="users-list__th">Last Login</th>
+          <th class="users-list__th users-list__th--actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="users-list__tbody">
+        @for (user of paginatedUsers(); track user.id) {
+          <tr class="users-list__tr">
+            <td class="users-list__td users-list__td--checkbox">
+              <input
+                type="checkbox"
+                class="users-list__checkbox"
+                [checked]="selectedUsers().has(user.id)"
+                (change)="toggleUserSelection(user.id)"
+              />
+            </td>
+            <td class="users-list__td">
+              <div class="users-list__user">
+                <div class="users-list__avatar">{{ getInitials(user) }}</div>
+                <div class="users-list__user-info">
+                  <div class="users-list__user-name">{{ user.firstName }} {{ user.lastName }}</div>
+                  <div class="users-list__user-email">{{ user.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td class="users-list__td">
+              <div class="users-list__roles">
+                @for (role of user.roles; track role) {
+                  <span class="users-list__role-badge">{{ role }}</span>
+                }
+              </div>
+            </td>
+            <td class="users-list__td">
+              <span class="users-list__status-badge" [ngClass]="getStatusClass(user.status)">
+                <span class="users-list__status-dot"></span>
+                {{ user.status }}
+              </span>
+            </td>
+            <td class="users-list__td">
+              <span class="users-list__date">{{ formatDate(user.lastLoginAt) }}</span>
+            </td>
+            <td class="users-list__td users-list__td--actions">
+              <div class="users-list__actions">
+                <a [routerLink]="['/users', user.id]" class="users-list__action-btn" title="Edit user">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M11.3333 2.00004C11.5084 1.82494 11.7163 1.68605 11.9451 1.59129C12.1739 1.49653 12.4191 1.44775 12.6666 1.44775C12.9142 1.44775 13.1594 1.49653 13.3882 1.59129C13.617 1.68605 13.8249 1.82494 14 2.00004C14.1751 2.17513 14.314 2.383 14.4088 2.61182C14.5035 2.84064 14.5523 3.08584 14.5523 3.33337C14.5523 3.58091 14.5035 3.82611 14.4088 4.05493C14.314 4.28375 14.1751 4.49162 14 4.66671L5.00001 13.6667L1.33334 14.6667L2.33334 11L11.3333 2.00004Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <button class="users-list__action-btn users-list__action-btn--delete" title="Delete user">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 4H3.33333H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5.33334 4.00004V2.66671C5.33334 2.31309 5.47381 1.97395 5.72386 1.7239C5.97391 1.47385 6.31305 1.33337 6.66667 1.33337H9.33334C9.68696 1.33337 10.0261 1.47385 10.2761 1.7239C10.5262 1.97395 10.6667 2.31309 10.6667 2.66671V4.00004M12.6667 4.00004V13.3334C12.6667 13.687 12.5262 14.0261 12.2761 14.2762C12.0261 14.5262 11.687 14.6667 11.3333 14.6667H4.66667C4.31305 14.6667 3.97391 14.5262 3.72386 14.2762C3.47381 14.0261 3.33334 13.687 3.33334 13.3334V4.00004H12.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="users-list__empty">
+              <div class="users-list__empty-state">
+                <svg class="users-list__empty-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M24 16V24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M24 32H24.02" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="users-list__empty-text">No users found</p>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  @if (filteredUsers().length > 0) {
+    <div class="users-list__pagination">
+      <div class="users-list__pagination-info">
+        Showing {{ (currentPage() - 1) * pageSize + 1 }} to {{ min(currentPage() * pageSize, filteredUsers().length) }} of {{ filteredUsers().length }} users
+      </div>
+      <div class="users-list__pagination-controls">
+        <button
+          class="users-list__page-btn"
+          [disabled]="currentPage() === 1"
+          (click)="previousPage()"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        @for (page of getPageNumbers(); track page) {
+          @if (page === -1) {
+            <span class="users-list__page-ellipsis">...</span>
+          } @else {
+            <button
+              class="users-list__page-btn"
+              [class.users-list__page-btn--active]="page === currentPage()"
+              (click)="goToPage(page)"
+            >
+              {{ page }}
+            </button>
+          }
+        }
+
+        <button
+          class="users-list__page-btn"
+          [disabled]="currentPage() === totalPages()"
+          (click)="nextPage()"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  }
+</div>

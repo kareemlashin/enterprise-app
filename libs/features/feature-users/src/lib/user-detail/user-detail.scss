@@ -1,0 +1,500 @@
+:host {
+  display: block;
+  padding: 2rem;
+}
+
+.user-detail {
+  max-width: 1200px;
+
+  &__back {
+    margin-bottom: 1.5rem;
+  }
+
+  &__back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #78829d;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 150ms;
+
+    &:hover {
+      color: #6366f1;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  &__avatar-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &__header-info {
+    padding-top: 0.5rem;
+  }
+
+  &__header-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__name {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0;
+  }
+
+  &__email {
+    font-size: 0.9375rem;
+    color: #78829d;
+    margin: 0;
+  }
+
+  &__status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: capitalize;
+
+    &--active {
+      background: rgba(23, 198, 83, 0.1);
+      color: #17c653;
+    }
+
+    &--inactive {
+      background: rgba(120, 130, 157, 0.1);
+      color: #78829d;
+    }
+
+    &--suspended {
+      background: rgba(241, 65, 108, 0.1);
+      color: #f1416c;
+    }
+
+    &--pending {
+      background: rgba(245, 158, 11, 0.1);
+      color: #f59e0b;
+    }
+  }
+
+  &__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &__header-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  &__action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid #f1f1f4;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms;
+
+    &--secondary {
+      background: #fff;
+      color: #4b5675;
+
+      &:hover {
+        background: #f9f9f9;
+        border-color: #6366f1;
+        color: #6366f1;
+      }
+    }
+
+    &--danger {
+      background: #fff;
+      color: #f1416c;
+      border-color: #f1416c;
+
+      &:hover {
+        background: #f1416c;
+        color: #fff;
+      }
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__tab {
+    position: relative;
+    padding: 0.875rem 1.25rem;
+    background: transparent;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #78829d;
+    cursor: pointer;
+    transition: color 150ms;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: transparent;
+      transition: background 150ms;
+    }
+
+    &:hover {
+      color: #4b5675;
+    }
+
+    &--active {
+      color: #6366f1;
+
+      &::after {
+        background: #6366f1;
+      }
+    }
+  }
+
+  &__content {
+    min-height: 400px;
+  }
+
+  &__overview {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  &__card {
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 8px;
+    padding: 1.25rem;
+    transition: all 150ms;
+
+    &:hover {
+      border-color: #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  &__card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  &__card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &--purple {
+      background: rgba(139, 92, 246, 0.1);
+      color: #8b5cf6;
+    }
+
+    &--blue {
+      background: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+    }
+
+    &--green {
+      background: rgba(34, 197, 94, 0.1);
+      color: #22c55e;
+    }
+
+    &--orange {
+      background: rgba(249, 115, 22, 0.1);
+      color: #f97316;
+    }
+
+    &--indigo {
+      background: rgba(99, 102, 241, 0.1);
+      color: #6366f1;
+    }
+
+    &--pink {
+      background: rgba(236, 72, 153, 0.1);
+      color: #ec4899;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__card-label {
+    font-size: 0.75rem;
+    color: #78829d;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__card-value {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    text-transform: capitalize;
+
+    &--small {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-transform: none;
+    }
+  }
+
+  &__card-meta {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: #99a1b7;
+  }
+
+  &__section {
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  &__section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0 0 1.25rem 0;
+  }
+
+  &__permissions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  &__permission-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    background: #f9f9f9;
+    border: 1px solid #f1f1f4;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    color: #4b5675;
+    font-weight: 500;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      color: #17c653;
+    }
+  }
+
+  &__no-permissions {
+    color: #78829d;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  &__tab-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    text-align: center;
+
+    svg {
+      width: 48px;
+      height: 48px;
+      color: #d1d5db;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      color: #78829d;
+      margin: 0;
+    }
+  }
+}
+
+// Dark mode
+:host-context([data-theme='dark']) {
+  .user-detail {
+    &__back-link {
+      color: #9a9cae;
+
+      &:hover {
+        color: #6366f1;
+      }
+    }
+
+    &__header {
+      border-bottom-color: #2a2b32;
+    }
+
+    &__name {
+      color: #f5f5f5;
+    }
+
+    &__email {
+      color: #9a9cae;
+    }
+
+    &__action-btn {
+      &--secondary {
+        background: #1b1c22;
+        border-color: #2a2b32;
+        color: #9a9cae;
+
+        &:hover {
+          background: #1f2028;
+          border-color: #6366f1;
+          color: #6366f1;
+        }
+      }
+
+      &--danger {
+        background: #1b1c22;
+        border-color: #f1416c;
+        color: #f1416c;
+
+        &:hover {
+          background: #f1416c;
+          color: #fff;
+        }
+      }
+    }
+
+    &__tabs {
+      border-bottom-color: #2a2b32;
+    }
+
+    &__tab {
+      color: #9a9cae;
+
+      &:hover {
+        color: #f5f5f5;
+      }
+
+      &--active {
+        color: #6366f1;
+      }
+    }
+
+    &__card {
+      background: #1b1c22;
+      border-color: #2a2b32;
+
+      &:hover {
+        border-color: #636674;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    &__card-label {
+      color: #9a9cae;
+    }
+
+    &__card-value {
+      color: #f5f5f5;
+    }
+
+    &__card-meta {
+      color: #636674;
+    }
+
+    &__section {
+      background: #1b1c22;
+      border-color: #2a2b32;
+    }
+
+    &__section-title {
+      color: #f5f5f5;
+    }
+
+    &__permission-badge {
+      background: #1f2028;
+      border-color: #2a2b32;
+      color: #9a9cae;
+    }
+
+    &__no-permissions {
+      color: #9a9cae;
+    }
+
+    &__tab-placeholder {
+      svg {
+        color: #636674;
+      }
+
+      p {
+        color: #9a9cae;
+      }
+    }
+  }
+}
