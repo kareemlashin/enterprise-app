@@ -1,0 +1,109 @@
+<div class="register">
+  <div class="register__header">
+    <h2 class="register__heading">Create your account</h2>
+    <p class="register__subheading">Start your free trial today</p>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="register__error" role="alert">
+      <svg class="register__error-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 10.5a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zM8.75 8a.75.75 0 0 1-1.5 0V5a.75.75 0 0 1 1.5 0v3z"/>
+      </svg>
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <form class="register__form" (ngSubmit)="onRegister()">
+    <div class="register__row">
+      <div class="register__field">
+        <label class="register__label" for="firstName">First name</label>
+        <ds-input
+          id="firstName"
+          type="text"
+          placeholder="John"
+          [value]="firstName()"
+          (valueChange)="firstName.set($event)"
+          size="lg"
+        />
+      </div>
+
+      <div class="register__field">
+        <label class="register__label" for="lastName">Last name</label>
+        <ds-input
+          id="lastName"
+          type="text"
+          placeholder="Doe"
+          [value]="lastName()"
+          (valueChange)="lastName.set($event)"
+          size="lg"
+        />
+      </div>
+    </div>
+
+    <div class="register__field">
+      <label class="register__label" for="email">Email address</label>
+      <ds-input
+        id="email"
+        type="email"
+        placeholder="you&#64;company.com"
+        [value]="email()"
+        (valueChange)="email.set($event)"
+        size="lg"
+      />
+    </div>
+
+    <div class="register__field">
+      <label class="register__label" for="password">Password</label>
+      <ds-input
+        id="password"
+        type="password"
+        placeholder="At least 8 characters"
+        [value]="password()"
+        (valueChange)="password.set($event)"
+        size="lg"
+      />
+    </div>
+
+    <div class="register__field">
+      <label class="register__label" for="confirmPassword">Confirm password</label>
+      <ds-input
+        id="confirmPassword"
+        type="password"
+        placeholder="Re-enter your password"
+        [value]="confirmPassword()"
+        (valueChange)="confirmPassword.set($event)"
+        size="lg"
+      />
+    </div>
+
+    <ds-button
+      type="submit"
+      variant="primary"
+      size="lg"
+      [fullWidth]="true"
+      [loading]="isLoading()"
+      (clicked)="onRegister()"
+    >
+      Create account
+    </ds-button>
+  </form>
+
+  <div class="register__divider">
+    <span>or</span>
+  </div>
+
+  <button class="register__social" type="button">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <path d="M17.64 9.2c0-.63-.06-1.25-.16-1.84H9v3.49h4.84a4.14 4.14 0 0 1-1.8 2.71v2.26h2.92a8.78 8.78 0 0 0 2.68-6.62z" fill="#4285F4"/>
+      <path d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z" fill="#34A853"/>
+      <path d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.6.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3-2.33z" fill="#FBBC05"/>
+      <path d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z" fill="#EA4335"/>
+    </svg>
+    Sign up with Google
+  </button>
+
+  <p class="register__footer">
+    Already have an account?
+    <a class="register__link" routerLink="/auth/login">Sign in</a>
+  </p>
+</div>
