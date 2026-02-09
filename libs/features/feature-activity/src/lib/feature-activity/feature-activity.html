@@ -1,0 +1,60 @@
+<div class="activity">
+  <div class="activity__header">
+    <div>
+      <h1 class="activity__title">Activity Feed</h1>
+      <p class="activity__subtitle">System-wide events and actions</p>
+    </div>
+  </div>
+
+  <div class="activity__filters">
+    @for (f of filters; track f.value) {
+      <button
+        class="activity__filter"
+        [class.activity__filter--active]="activeFilter() === f.value"
+        (click)="setFilter(f.value)"
+      >
+        {{ f.label }}
+      </button>
+    }
+  </div>
+
+  <div class="activity__timeline">
+    @for (event of filteredEvents(); track event.id) {
+      <div class="activity__item">
+        <div class="activity__item-line">
+          <div class="activity__item-dot" [style.background]="getTypeColor(event.type)"></div>
+        </div>
+        <div class="activity__item-content">
+          <div class="activity__item-header">
+            <div class="activity__item-avatar" [style.background]="event.userColor || '#78829d'">
+              {{ event.userName.charAt(0) }}
+            </div>
+            <div class="activity__item-info">
+              <p class="activity__item-message">
+                <strong>{{ event.userName }}</strong> {{ event.message.replace(event.userName + ' ', '') }}
+              </p>
+              <div class="activity__item-meta">
+                <span class="activity__item-badge" [style.background]="getTypeColor(event.type) + '14'" [style.color]="getTypeColor(event.type)">
+                  {{ event.type }}
+                </span>
+                @if (event.target) {
+                  <span class="activity__item-target">{{ event.target }}</span>
+                }
+                <span class="activity__item-time">{{ getTimeAgo(event.createdAt) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (filteredEvents().length === 0) {
+      <div class="activity__empty">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <p>No activity events found</p>
+      </div>
+    }
+  </div>
+</div>

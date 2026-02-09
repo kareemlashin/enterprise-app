@@ -1,0 +1,73 @@
+<div class="analytics">
+  <div class="analytics__header">
+    <h1 class="analytics__title">Analytics</h1>
+    <div class="analytics__filters">
+      <button class="analytics__filter" [class.analytics__filter--active]="selectedRange() === '7d'" (click)="selectRange('7d')">7d</button>
+      <button class="analytics__filter" [class.analytics__filter--active]="selectedRange() === '30d'" (click)="selectRange('30d')">30d</button>
+      <button class="analytics__filter" [class.analytics__filter--active]="selectedRange() === '90d'" (click)="selectRange('90d')">90d</button>
+      <button class="analytics__filter" [class.analytics__filter--active]="selectedRange() === '1y'" (click)="selectRange('1y')">1y</button>
+    </div>
+  </div>
+
+  <div class="analytics__kpis">
+    @for (kpi of kpis(); track kpi.label) {
+      <div class="kpi-card">
+        <span class="kpi-card__label">{{ kpi.label }}</span>
+        <div class="kpi-card__row">
+          <span class="kpi-card__value">{{ kpi.value }}</span>
+          <span class="kpi-card__change" [class.kpi-card__change--positive]="kpi.isPositive" [class.kpi-card__change--negative]="!kpi.isPositive">
+            {{ kpi.change }}
+          </span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="chart-card">
+    <h2 class="chart-card__title">Revenue Over Time</h2>
+    <div class="chart-card__chart">
+      <div class="chart-bars">
+        @for (value of chartData(); track $index) {
+          <div class="chart-bars__item">
+            <div class="chart-bars__bar" [style.height.%]="value"></div>
+          </div>
+        }
+      </div>
+      <div class="chart-labels">
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+        <span>Sun</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <h2 class="table-card__title">Top Pages</h2>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Path</th>
+            <th>Views</th>
+            <th>Unique Visitors</th>
+            <th>Bounce Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (page of topPages(); track page.path) {
+            <tr>
+              <td class="data-table__path">{{ page.path }}</td>
+              <td class="data-table__number">{{ page.views.toLocaleString() }}</td>
+              <td class="data-table__number">{{ page.uniqueVisitors.toLocaleString() }}</td>
+              <td class="data-table__rate">{{ page.bounceRate }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

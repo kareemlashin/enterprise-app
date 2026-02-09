@@ -1,0 +1,67 @@
+<div class="team">
+  <div class="team__header">
+    <div class="team__header-left">
+      <h1 class="team__title">Team</h1>
+      <span class="team__count">{{ filteredMembers().length }} members</span>
+    </div>
+    <button class="team__btn team__btn--primary">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 3v8M3 7h8"/>
+      </svg>
+      Invite Member
+    </button>
+  </div>
+
+  <div class="team__search">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7" cy="7" r="5"/>
+      <path d="m14 14-3.5-3.5"/>
+    </svg>
+    <input
+      type="text"
+      class="team__search-input"
+      placeholder="Search team members..."
+      [value]="searchQuery()"
+      (input)="updateSearch($any($event.target).value)"
+    />
+  </div>
+
+  <div class="team__grid">
+    @for (member of filteredMembers(); track member.id) {
+      <div class="member-card">
+        <div class="member-card__avatar" [style.background]="member.color">
+          {{ getInitials(member.name) }}
+          <div class="member-card__status" [style.background]="getStatusColor(member.status)"></div>
+        </div>
+
+        <h3 class="member-card__name">{{ member.name }}</h3>
+        <p class="member-card__email">{{ member.email }}</p>
+
+        <div class="member-card__info">
+          <div class="member-card__info-item">
+            <span class="member-card__label">Role</span>
+            <span class="member-card__badge">{{ member.role }}</span>
+          </div>
+          <div class="member-card__info-item">
+            <span class="member-card__label">Department</span>
+            <span class="member-card__value">{{ member.department }}</span>
+          </div>
+          <div class="member-card__info-item">
+            <span class="member-card__label">Location</span>
+            <span class="member-card__value">{{ member.location }}</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (filteredMembers().length === 0) {
+    <div class="team__empty">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="20"/>
+        <path d="M24 16v8M24 30h.01"/>
+      </svg>
+      <p>No team members found matching "{{ searchQuery() }}"</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,58 @@
+<div class="projects">
+  <div class="projects__header">
+    <h1 class="projects__title">Projects</h1>
+    <button class="projects__btn projects__btn--primary">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 3v8M3 7h8"/>
+      </svg>
+      New Project
+    </button>
+  </div>
+
+  <div class="projects__grid">
+    @for (project of projects(); track project.id) {
+      <div class="project-card">
+        <div class="project-card__header">
+          <div class="project-card__title-row">
+            <h3 class="project-card__title">{{ project.name }}</h3>
+            <span class="project-card__status" [style.background]="getStatusColor(project.status) + '15'" [style.color]="getStatusColor(project.status)">
+              {{ project.status }}
+            </span>
+          </div>
+          <p class="project-card__desc">{{ project.description }}</p>
+        </div>
+
+        <div class="project-card__progress">
+          <div class="project-card__progress-header">
+            <span class="project-card__progress-label">Progress</span>
+            <span class="project-card__progress-value">{{ project.progress }}%</span>
+          </div>
+          <div class="project-card__progress-bar">
+            <div class="project-card__progress-fill" [style.width.%]="project.progress" [style.background]="project.color"></div>
+          </div>
+        </div>
+
+        <div class="project-card__footer">
+          <div class="project-card__members">
+            @for (member of getVisibleMembers(project); track member.id) {
+              <div class="project-card__member-avatar" [style.background]="member.color" [attr.title]="member.name + ' (' + member.role + ')'">
+                {{ member.name.charAt(0) }}
+              </div>
+            }
+            @if (getMemberOverflow(project) > 0) {
+              <div class="project-card__member-overflow">+{{ getMemberOverflow(project) }}</div>
+            }
+          </div>
+
+          <div class="project-card__tasks">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="2.5" width="9" height="9" rx="1.5"/>
+              <path d="M4.5 7l1.5 1.5L9 5.5"/>
+            </svg>
+            {{ project.tasksCompleted }}/{{ project.tasksTotal }} completed
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

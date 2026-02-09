@@ -1,0 +1,12 @@
+{
+  "name": "feature-activity",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/features/feature-activity/src",
+  "prefix": "lib",
+  "targets": {
+    "lint": { "executor": "@nx/eslint:lint" },
+    "test": { "executor": "@angular/build:unit-test", "options": {} }
+  },
+  "tags": []
+}

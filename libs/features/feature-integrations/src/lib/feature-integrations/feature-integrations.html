@@ -1,0 +1,83 @@
+<div class="integrations">
+  <div class="integrations__header">
+    <h1 class="integrations__title">Integrations</h1>
+  </div>
+
+  <div class="integrations__filters">
+    <button
+      class="integrations__filter"
+      [class.integrations__filter--active]="filter() === 'all'"
+      (click)="setFilter('all')"
+    >
+      All
+    </button>
+    <button
+      class="integrations__filter"
+      [class.integrations__filter--active]="filter() === 'connected'"
+      (click)="setFilter('connected')"
+    >
+      Connected
+    </button>
+    <button
+      class="integrations__filter"
+      [class.integrations__filter--active]="filter() === 'available'"
+      (click)="setFilter('available')"
+    >
+      Available
+    </button>
+  </div>
+
+  <div class="integrations__grid">
+    @for (integration of filteredIntegrations(); track integration.id) {
+      <div class="integration-card">
+        <div class="integration-card__header">
+          <div class="integration-card__icon" [style.background]="getCategoryColor(integration.category)">
+            {{ integration.name.charAt(0) }}
+          </div>
+          @if (integration.status === 'error') {
+            <span class="integration-card__status integration-card__status--error">
+              Error
+            </span>
+          } @else if (integration.connected) {
+            <span class="integration-card__status integration-card__status--active">
+              Connected
+            </span>
+          }
+        </div>
+
+        <h3 class="integration-card__name">{{ integration.name }}</h3>
+        <p class="integration-card__desc">{{ integration.description }}</p>
+
+        <div class="integration-card__footer">
+          <span class="integration-card__category" [style.background]="getCategoryColor(integration.category) + '15'" [style.color]="getCategoryColor(integration.category)">
+            {{ integration.category }}
+          </span>
+
+          @if (integration.status === 'error') {
+            <button class="integration-card__btn integration-card__btn--error">
+              Reconnect
+            </button>
+          } @else if (integration.connected) {
+            <button class="integration-card__btn integration-card__btn--secondary">
+              Disconnect
+            </button>
+          } @else {
+            <button class="integration-card__btn integration-card__btn--primary">
+              Connect
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (filteredIntegrations().length === 0) {
+    <div class="integrations__empty">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="20"/>
+        <path d="M24 16v8M24 30h.01"/>
+      </svg>
+      <p>No integrations found for this filter</p>
+    </div>
+  }
+</div>

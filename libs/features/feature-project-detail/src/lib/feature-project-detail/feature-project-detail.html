@@ -1,0 +1,125 @@
+<div class="project-detail">
+  @if (project(); as proj) {
+    <div class="project-detail__header">
+      <div class="project-detail__header-left">
+        <h1 class="project-detail__title">{{ proj.name }}</h1>
+        <span class="project-detail__status" [style.background]="getStatusColor(proj.status) + '15'" [style.color]="getStatusColor(proj.status)">
+          {{ proj.status }}
+        </span>
+      </div>
+      <div class="project-detail__progress-badge">{{ proj.progress }}% Complete</div>
+    </div>
+
+    <div class="project-detail__grid">
+      <div class="project-detail__main">
+        <div class="overview-card">
+          <h2 class="overview-card__title">Overview</h2>
+          <p class="overview-card__desc">{{ proj.description }}</p>
+
+          <div class="overview-card__meta">
+            <div class="overview-card__meta-item">
+              <span class="overview-card__meta-label">Start Date</span>
+              <span class="overview-card__meta-value">{{ proj.startDate }}</span>
+            </div>
+            <div class="overview-card__meta-item">
+              <span class="overview-card__meta-label">End Date</span>
+              <span class="overview-card__meta-value">{{ proj.endDate }}</span>
+            </div>
+          </div>
+
+          <div class="overview-card__members">
+            <h3 class="overview-card__members-title">Team Members</h3>
+            <div class="overview-card__members-list">
+              @for (member of proj.members; track member.id) {
+                <div class="member-item">
+                  <div class="member-item__avatar" [style.background]="member.color">
+                    {{ member.name.charAt(0) }}
+                  </div>
+                  <div class="member-item__info">
+                    <span class="member-item__name">{{ member.name }}</span>
+                    <span class="member-item__role">{{ member.role }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="tasks-section">
+          <h2 class="tasks-section__title">Tasks</h2>
+
+          <div class="tasks-section__columns">
+            <div class="task-column">
+              <div class="task-column__header">
+                <h3 class="task-column__title">To Do</h3>
+                <span class="task-column__count">{{ todoTasks().length }}</span>
+              </div>
+              <div class="task-column__list">
+                @for (task of todoTasks(); track task.id) {
+                  <div class="task-item">
+                    <div class="task-item__header">
+                      <h4 class="task-item__title">{{ task.title }}</h4>
+                      <span class="task-item__priority" [style.background]="getPriorityColor(task.priority) + '15'" [style.color]="getPriorityColor(task.priority)">
+                        {{ task.priority }}
+                      </span>
+                    </div>
+                    <div class="task-item__footer">
+                      <span class="task-item__assignee">{{ task.assigneeName }}</span>
+                      <span class="task-item__date">{{ task.dueDate }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="task-column">
+              <div class="task-column__header">
+                <h3 class="task-column__title">In Progress</h3>
+                <span class="task-column__count">{{ inProgressTasks().length }}</span>
+              </div>
+              <div class="task-column__list">
+                @for (task of inProgressTasks(); track task.id) {
+                  <div class="task-item">
+                    <div class="task-item__header">
+                      <h4 class="task-item__title">{{ task.title }}</h4>
+                      <span class="task-item__priority" [style.background]="getPriorityColor(task.priority) + '15'" [style.color]="getPriorityColor(task.priority)">
+                        {{ task.priority }}
+                      </span>
+                    </div>
+                    <div class="task-item__footer">
+                      <span class="task-item__assignee">{{ task.assigneeName }}</span>
+                      <span class="task-item__date">{{ task.dueDate }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="task-column">
+              <div class="task-column__header">
+                <h3 class="task-column__title">Done</h3>
+                <span class="task-column__count">{{ doneTasks().length }}</span>
+              </div>
+              <div class="task-column__list">
+                @for (task of doneTasks(); track task.id) {
+                  <div class="task-item task-item--done">
+                    <div class="task-item__header">
+                      <h4 class="task-item__title">{{ task.title }}</h4>
+                      <span class="task-item__priority" [style.background]="getPriorityColor(task.priority) + '15'" [style.color]="getPriorityColor(task.priority)">
+                        {{ task.priority }}
+                      </span>
+                    </div>
+                    <div class="task-item__footer">
+                      <span class="task-item__assignee">{{ task.assigneeName }}</span>
+                      <span class="task-item__date">{{ task.dueDate }}</span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
