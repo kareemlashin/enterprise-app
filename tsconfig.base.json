@@ -27,7 +27,14 @@
       "@enterprise/feature-admin": ["libs/features/feature-admin/src/index.ts"],
       "@enterprise/feature-notifications": ["libs/features/feature-notifications/src/index.ts"],
       "@enterprise/feature-settings": ["libs/features/feature-settings/src/index.ts"],
-      "@enterprise/feature-users": ["libs/features/feature-users/src/index.ts"]
+      "@enterprise/feature-users": ["libs/features/feature-users/src/index.ts"],
+      "@enterprise/feature-projects": ["libs/features/feature-projects/src/index.ts"],
+      "@enterprise/feature-project-detail": ["libs/features/feature-project-detail/src/index.ts"],
+      "@enterprise/feature-analytics": ["libs/features/feature-analytics/src/index.ts"],
+      "@enterprise/feature-calendar": ["libs/features/feature-calendar/src/index.ts"],
+      "@enterprise/feature-team": ["libs/features/feature-team/src/index.ts"],
+      "@enterprise/feature-integrations": ["libs/features/feature-integrations/src/index.ts"],
+      "@enterprise/feature-activity": ["libs/features/feature-activity/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

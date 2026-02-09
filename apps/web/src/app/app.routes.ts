@@ -27,16 +27,9 @@ export const appRoutes: Route[] = [
       },
       {
         path: 'users',
-        loadComponent: () =>
+        loadChildren: () =>
           import('@enterprise/feature-users').then(
-            (m) => m.FeatureUsers
-          ),
-      },
-      {
-        path: 'settings',
-        loadComponent: () =>
-          import('@enterprise/feature-settings').then(
-            (m) => m.FeatureSettings
+            (m) => m.USERS_ROUTES
           ),
       },
       {
@@ -47,10 +40,66 @@ export const appRoutes: Route[] = [
           ),
       },
       {
+        path: 'settings',
+        loadChildren: () =>
+          import('@enterprise/feature-settings').then(
+            (m) => m.SETTINGS_ROUTES
+          ),
+      },
+      {
         path: 'admin',
-        loadComponent: () =>
+        loadChildren: () =>
           import('@enterprise/feature-admin').then(
-            (m) => m.FeatureAdmin
+            (m) => m.ADMIN_ROUTES
+          ),
+      },
+      {
+        path: 'projects',
+        loadComponent: () =>
+          import('@enterprise/feature-projects').then(
+            (m) => m.FeatureProjects
+          ),
+      },
+      {
+        path: 'projects/:id',
+        loadComponent: () =>
+          import('@enterprise/feature-project-detail').then(
+            (m) => m.FeatureProjectDetail
+          ),
+      },
+      {
+        path: 'analytics',
+        loadComponent: () =>
+          import('@enterprise/feature-analytics').then(
+            (m) => m.FeatureAnalytics
+          ),
+      },
+      {
+        path: 'calendar',
+        loadComponent: () =>
+          import('@enterprise/feature-calendar').then(
+            (m) => m.FeatureCalendar
+          ),
+      },
+      {
+        path: 'team',
+        loadComponent: () =>
+          import('@enterprise/feature-team').then(
+            (m) => m.FeatureTeam
+          ),
+      },
+      {
+        path: 'integrations',
+        loadComponent: () =>
+          import('@enterprise/feature-integrations').then(
+            (m) => m.FeatureIntegrations
+          ),
+      },
+      {
+        path: 'activity',
+        loadComponent: () =>
+          import('@enterprise/feature-activity').then(
+            (m) => m.FeatureActivity
           ),
       },
     ],

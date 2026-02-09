@@ -38,6 +38,7 @@ export class AdminLayout {
 
   readonly navItems: NavItem[] = [
     { path: '/dashboard', label: 'Overview', icon: 'overview' },
+    { path: '/projects', label: 'Projects', icon: 'folder' },
     {
       path: '/users',
       label: 'Users',
@@ -47,7 +48,12 @@ export class AdminLayout {
         { path: '/users/roles', label: 'Roles' },
       ],
     },
+    { path: '/analytics', label: 'Analytics', icon: 'chart' },
+    { path: '/calendar', label: 'Calendar', icon: 'calendar' },
+    { path: '/team', label: 'Team', icon: 'team' },
     { path: '/notifications', label: 'Notifications', icon: 'bell' },
+    { path: '/integrations', label: 'Integrations', icon: 'plug' },
+    { path: '/activity', label: 'Activity', icon: 'activity' },
     {
       path: '/settings',
       label: 'Settings',
@@ -55,6 +61,7 @@ export class AdminLayout {
       children: [
         { path: '/settings', label: 'General' },
         { path: '/settings/security', label: 'Security' },
+        { path: '/settings/billing', label: 'Billing' },
       ],
     },
     {
@@ -64,6 +71,7 @@ export class AdminLayout {
       children: [
         { path: '/admin', label: 'Dashboard' },
         { path: '/admin/audit', label: 'Audit Log' },
+        { path: '/admin/config', label: 'System Config' },
       ],
     },
   ];

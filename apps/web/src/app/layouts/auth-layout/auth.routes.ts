@@ -18,6 +18,27 @@ export const AUTH_ROUTES: Route[] = [
             (m) => m.FeatureAuth
           ),
       },
+      {
+        path: 'register',
+        loadComponent: () =>
+          import('@enterprise/feature-auth').then(
+            (m) => m.RegisterPage
+          ),
+      },
+      {
+        path: 'forgot-password',
+        loadComponent: () =>
+          import('@enterprise/feature-auth').then(
+            (m) => m.ForgotPasswordPage
+          ),
+      },
+      {
+        path: 'reset-password',
+        loadComponent: () =>
+          import('@enterprise/feature-auth').then(
+            (m) => m.ResetPasswordPage
+          ),
+      },
     ],
   },
 ];
