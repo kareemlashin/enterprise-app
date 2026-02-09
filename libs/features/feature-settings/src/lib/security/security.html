@@ -1,0 +1,189 @@
+<div class="settings-container">
+  <aside class="settings-nav">
+    <nav class="settings-nav__menu">
+      <a routerLink="/settings" routerLinkActive="settings-nav__link--active" [routerLinkActiveOptions]="{exact: true}" class="settings-nav__link">
+        General
+      </a>
+      <a routerLink="/settings/security" routerLinkActive="settings-nav__link--active" class="settings-nav__link">
+        Security
+      </a>
+      <a routerLink="/settings/billing" routerLinkActive="settings-nav__link--active" class="settings-nav__link">
+        Billing
+      </a>
+    </nav>
+  </aside>
+
+  <main class="settings-content">
+    <div class="settings-header">
+      <h1 class="settings-header__title">Security Settings</h1>
+      <p class="settings-header__subtitle">Manage your account security and authentication preferences</p>
+    </div>
+
+    <!-- Change Password Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Change Password</h2>
+        <p class="settings-section__description">Update your password regularly to keep your account secure</p>
+      </div>
+
+      <div class="settings-section__content">
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label class="form-field__label">Current Password</label>
+            <ds-input
+              type="password"
+              [value]="currentPassword()"
+              (valueChange)="currentPassword.set($event)"
+              placeholder="Enter current password"
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label">New Password</label>
+            <ds-input
+              type="password"
+              [value]="newPassword()"
+              (valueChange)="newPassword.set($event)"
+              placeholder="Enter new password"
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label">Confirm Password</label>
+            <ds-input
+              type="password"
+              [value]="confirmPassword()"
+              (valueChange)="confirmPassword.set($event)"
+              placeholder="Confirm new password"
+            />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <ds-button (click)="changePassword()" size="sm">Update Password</ds-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Factor Authentication Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Two-Factor Authentication</h2>
+        <p class="settings-section__description">Add an extra layer of security to your account</p>
+      </div>
+
+      <div class="settings-section__content">
+        <div class="security-toggle">
+          <div class="security-toggle__info">
+            <div class="security-toggle__title">Enable Two-Factor Authentication</div>
+            <div class="security-toggle__description">
+              Require a verification code in addition to your password when signing in
+            </div>
+          </div>
+          <ds-toggle
+            [checked]="securitySettings().twoFactorEnabled"
+            (checkedChange)="updateSecurity('twoFactorEnabled', $event)"
+          />
+        </div>
+
+        @if (securitySettings().twoFactorEnabled) {
+          <div class="security-info">
+            <div class="security-info__icon">✓</div>
+            <div class="security-info__content">
+              <div class="security-info__title">Two-factor authentication is enabled</div>
+              <div class="security-info__text">
+                Your account is protected with an authenticator app. You'll be asked for a verification code each time you sign in.
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Login Notifications Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Login Notifications</h2>
+        <p class="settings-section__description">Get notified when your account is accessed</p>
+      </div>
+
+      <div class="settings-section__content">
+        <div class="security-toggle">
+          <div class="security-toggle__info">
+            <div class="security-toggle__title">Email me when unusual activity is detected</div>
+            <div class="security-toggle__description">
+              Receive an email notification for logins from new devices or locations
+            </div>
+          </div>
+          <ds-toggle
+            [checked]="securitySettings().loginNotifications"
+            (checkedChange)="updateSecurity('loginNotifications', $event)"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Sessions Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <div class="settings-section__header-content">
+          <div>
+            <h2 class="settings-section__title">Active Sessions</h2>
+            <p class="settings-section__description">Manage devices and locations where you're currently logged in</p>
+          </div>
+          <ds-button variant="secondary" size="sm" (click)="revokeAllSessions()">
+            Revoke All Sessions
+          </ds-button>
+        </div>
+      </div>
+
+      <div class="settings-section__content settings-section__content--no-padding">
+        <div class="sessions-table">
+          <div class="sessions-table__header">
+            <div class="sessions-table__cell sessions-table__cell--device">Device</div>
+            <div class="sessions-table__cell sessions-table__cell--location">Location</div>
+            <div class="sessions-table__cell sessions-table__cell--ip">IP Address</div>
+            <div class="sessions-table__cell sessions-table__cell--active">Last Active</div>
+            <div class="sessions-table__cell sessions-table__cell--actions"></div>
+          </div>
+
+          @for (session of activeSessions(); track session.id) {
+            <div class="sessions-table__row" [class.sessions-table__row--current]="session.current">
+              <div class="sessions-table__cell sessions-table__cell--device">
+                <div class="session-device">
+                  <div class="session-device__name">{{ session.browser }}</div>
+                  <div class="session-device__type">{{ session.device }}</div>
+                </div>
+              </div>
+              <div class="sessions-table__cell sessions-table__cell--location">
+                {{ session.location }}
+              </div>
+              <div class="sessions-table__cell sessions-table__cell--ip">
+                {{ session.ipAddress }}
+              </div>
+              <div class="sessions-table__cell sessions-table__cell--active">
+                <div class="session-activity">
+                  {{ session.lastActive }}
+                  @if (session.current) {
+                    <span class="session-activity__badge">Current</span>
+                  }
+                </div>
+              </div>
+              <div class="sessions-table__cell sessions-table__cell--actions">
+                @if (!session.current) {
+                  <button
+                    type="button"
+                    class="session-revoke"
+                    (click)="revokeSession(session.id)"
+                  >
+                    Revoke
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

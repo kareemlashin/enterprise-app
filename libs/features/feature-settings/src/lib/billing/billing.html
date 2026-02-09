@@ -1,0 +1,190 @@
+<div class="settings-container">
+  <aside class="settings-nav">
+    <nav class="settings-nav__menu">
+      <a routerLink="/settings" routerLinkActive="settings-nav__link--active" [routerLinkActiveOptions]="{exact: true}" class="settings-nav__link">
+        General
+      </a>
+      <a routerLink="/settings/security" routerLinkActive="settings-nav__link--active" class="settings-nav__link">
+        Security
+      </a>
+      <a routerLink="/settings/billing" routerLinkActive="settings-nav__link--active" class="settings-nav__link">
+        Billing
+      </a>
+    </nav>
+  </aside>
+
+  <main class="settings-content">
+    <div class="settings-header">
+      <h1 class="settings-header__title">Billing & Subscription</h1>
+      <p class="settings-header__subtitle">Manage your subscription plan and billing information</p>
+    </div>
+
+    <!-- Current Plan Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Current Plan</h2>
+        <p class="settings-section__description">You are currently subscribed to the {{ currentPlan().name }} plan</p>
+      </div>
+
+      <div class="settings-section__content">
+        <div class="current-plan">
+          <div class="current-plan__info">
+            <div class="current-plan__name">{{ currentPlan().name }} Plan</div>
+            <div class="current-plan__price">
+              {{ currentPlan().price }}
+              @if (currentPlan().period) {
+                <span class="current-plan__period">/ {{ currentPlan().period }}</span>
+              }
+            </div>
+            <p class="current-plan__description">{{ currentPlan().description }}</p>
+
+            <div class="current-plan__features">
+              <div class="current-plan__features-title">Included features:</div>
+              <ul class="current-plan__features-list">
+                @for (feature of currentPlan().features; track feature) {
+                  <li class="current-plan__feature">
+                    <span class="current-plan__feature-icon">✓</span>
+                    {{ feature }}
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="current-plan__actions">
+            <ds-button variant="secondary" (click)="cancelSubscription()">
+              Cancel Subscription
+            </ds-button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans Comparison Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Available Plans</h2>
+        <p class="settings-section__description">Choose the plan that best fits your needs</p>
+      </div>
+
+      <div class="settings-section__content">
+        <div class="plans-grid">
+          @for (plan of availablePlans(); track plan.id) {
+            <div class="plan-card" [class.plan-card--current]="plan.current" [class.plan-card--popular]="plan.popular">
+              @if (plan.popular) {
+                <div class="plan-card__badge">Most Popular</div>
+              }
+
+              <div class="plan-card__header">
+                <div class="plan-card__name">{{ plan.name }}</div>
+                <div class="plan-card__price">
+                  {{ plan.price }}
+                  @if (plan.period) {
+                    <span class="plan-card__period">/ {{ plan.period }}</span>
+                  }
+                </div>
+                <p class="plan-card__description">{{ plan.description }}</p>
+              </div>
+
+              <div class="plan-card__features">
+                <ul class="plan-card__features-list">
+                  @for (feature of plan.features; track feature) {
+                    <li class="plan-card__feature">
+                      <span class="plan-card__feature-icon">✓</span>
+                      {{ feature }}
+                    </li>
+                  }
+                </ul>
+              </div>
+
+              <div class="plan-card__action">
+                @if (plan.current) {
+                  <ds-button variant="secondary" [fullWidth]="true" [disabled]="true">Current Plan</ds-button>
+                } @else if (plan.id === 'enterprise') {
+                  <ds-button [fullWidth]="true" (click)="selectPlan(plan.id)">Contact Sales</ds-button>
+                } @else {
+                  <ds-button [fullWidth]="true" (click)="selectPlan(plan.id)">
+                    {{ plan.price === '$0' ? 'Downgrade' : 'Upgrade' }}
+                  </ds-button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment Method Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Payment Method</h2>
+        <p class="settings-section__description">Manage your payment information</p>
+      </div>
+
+      <div class="settings-section__content">
+        <div class="payment-method">
+          <div class="payment-method__info">
+            <div class="payment-method__card">
+              <div class="payment-method__card-type">{{ paymentMethod().type }}</div>
+              <div class="payment-method__card-number">•••• •••• •••• {{ paymentMethod().last4 }}</div>
+              <div class="payment-method__card-expiry">Expires {{ paymentMethod().expiry }}</div>
+            </div>
+          </div>
+          <div class="payment-method__actions">
+            <ds-button variant="secondary" size="sm" (click)="updatePaymentMethod()">
+              Update Payment Method
+            </ds-button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Invoices Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Billing History</h2>
+        <p class="settings-section__description">View and download your past invoices</p>
+      </div>
+
+      <div class="settings-section__content settings-section__content--no-padding">
+        <div class="invoices-table">
+          <div class="invoices-table__header">
+            <div class="invoices-table__cell invoices-table__cell--id">Invoice ID</div>
+            <div class="invoices-table__cell invoices-table__cell--date">Date</div>
+            <div class="invoices-table__cell invoices-table__cell--amount">Amount</div>
+            <div class="invoices-table__cell invoices-table__cell--status">Status</div>
+            <div class="invoices-table__cell invoices-table__cell--actions"></div>
+          </div>
+
+          @for (invoice of invoices(); track invoice.id) {
+            <div class="invoices-table__row">
+              <div class="invoices-table__cell invoices-table__cell--id">
+                {{ invoice.id }}
+              </div>
+              <div class="invoices-table__cell invoices-table__cell--date">
+                {{ invoice.date }}
+              </div>
+              <div class="invoices-table__cell invoices-table__cell--amount">
+                {{ invoice.amount }}
+              </div>
+              <div class="invoices-table__cell invoices-table__cell--status">
+                <span class="invoice-status" [class.invoice-status--paid]="invoice.status === 'paid'" [class.invoice-status--pending]="invoice.status === 'pending'" [class.invoice-status--failed]="invoice.status === 'failed'">
+                  {{ invoice.status }}
+                </span>
+              </div>
+              <div class="invoices-table__cell invoices-table__cell--actions">
+                <button
+                  type="button"
+                  class="invoice-download"
+                  (click)="downloadInvoice(invoice)"
+                >
+                  Download
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

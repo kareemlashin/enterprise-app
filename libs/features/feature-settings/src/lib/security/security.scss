@@ -1,0 +1,430 @@
+// Settings Container Layout (shared)
+.settings-container {
+  display: flex;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+// Settings Navigation (shared)
+.settings-nav {
+  width: 200px;
+  flex-shrink: 0;
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__link {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    border-radius: 6px;
+    color: #4b5675;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 100ms ease;
+
+    &:hover {
+      background: #f9f9f9;
+      color: #1e1e2d;
+    }
+
+    &--active {
+      background: #f1f1f4;
+      color: #1e1e2d;
+      font-weight: 600;
+    }
+  }
+}
+
+// Settings Content (shared)
+.settings-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-header {
+  margin-bottom: 2rem;
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0 0 0.5rem 0;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0;
+  }
+}
+
+// Settings Section (shared)
+.settings-section {
+  background: #fff;
+  border: 1px solid #f1f1f4;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+
+  &__header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0 0 0.25rem 0;
+  }
+
+  &__description {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0;
+  }
+
+  &__content {
+    padding: 1.5rem;
+
+    &--no-padding {
+      padding: 0;
+    }
+  }
+}
+
+// Form Fields (shared)
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &--full {
+    grid-column: 1 / -1;
+  }
+
+  &__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e1e2d;
+  }
+}
+
+.form-actions {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f1f4;
+}
+
+// Security Toggle
+.security-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  &__info {
+    flex: 1;
+  }
+
+  &__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin-bottom: 0.25rem;
+  }
+
+  &__description {
+    font-size: 0.875rem;
+    color: #78829d;
+  }
+}
+
+// Security Info
+.security-info {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  background: #f9f9f9;
+  border: 1px solid #f1f1f4;
+  border-radius: 6px;
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #6366f1;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin-bottom: 0.25rem;
+  }
+
+  &__text {
+    font-size: 0.875rem;
+    color: #78829d;
+  }
+}
+
+// Sessions Table
+.sessions-table {
+  &__header {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr 1fr 100px;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: #f9f9f9;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr 1fr 100px;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #f1f1f4;
+    transition: background 100ms ease;
+
+    &:hover {
+      background: #f9f9f9;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &--current {
+      background: #f9fafb;
+    }
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #4b5675;
+
+    &--device {
+      grid-column: 1;
+    }
+
+    &--location {
+      grid-column: 2;
+    }
+
+    &--ip {
+      grid-column: 3;
+    }
+
+    &--active {
+      grid-column: 4;
+    }
+
+    &--actions {
+      grid-column: 5;
+      justify-content: flex-end;
+    }
+  }
+
+  &__header &__cell {
+    font-weight: 600;
+    color: #1e1e2d;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+}
+
+// Session Device
+.session-device {
+  &__name {
+    font-weight: 500;
+    color: #1e1e2d;
+    margin-bottom: 0.125rem;
+  }
+
+  &__type {
+    font-size: 0.75rem;
+    color: #78829d;
+  }
+}
+
+// Session Activity
+.session-activity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &__badge {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    background: #6366f1;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+}
+
+// Session Revoke
+.session-revoke {
+  background: none;
+  border: none;
+  color: #78829d;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: all 100ms ease;
+
+  &:hover {
+    background: #f1f1f4;
+    color: #1e1e2d;
+  }
+}
+
+// Dark Mode
+:host-context([data-theme='dark']) {
+  .settings-nav__link {
+    color: #9a9cae;
+
+    &:hover {
+      background: #1f2028;
+      color: #f5f5f5;
+    }
+
+    &--active {
+      background: #2a2b32;
+      color: #f5f5f5;
+    }
+  }
+
+  .settings-header__title {
+    color: #f5f5f5;
+  }
+
+  .settings-header__subtitle {
+    color: #636674;
+  }
+
+  .settings-section {
+    background: #1b1c22;
+    border-color: #2a2b32;
+
+    &__header {
+      border-color: #2a2b32;
+    }
+
+    &__title {
+      color: #f5f5f5;
+    }
+
+    &__description {
+      color: #636674;
+    }
+  }
+
+  .form-field__label {
+    color: #f5f5f5;
+  }
+
+  .form-actions {
+    border-color: #2a2b32;
+  }
+
+  .security-toggle__title {
+    color: #f5f5f5;
+  }
+
+  .security-toggle__description {
+    color: #636674;
+  }
+
+  .security-info {
+    background: #15161b;
+    border-color: #2a2b32;
+
+    &__title {
+      color: #f5f5f5;
+    }
+
+    &__text {
+      color: #636674;
+    }
+  }
+
+  .sessions-table__header {
+    background: #15161b;
+    border-color: #2a2b32;
+  }
+
+  .sessions-table__row {
+    border-color: #2a2b32;
+
+    &:hover {
+      background: #1f2028;
+    }
+
+    &--current {
+      background: #15161b;
+    }
+  }
+
+  .sessions-table__cell {
+    color: #9a9cae;
+  }
+
+  .sessions-table__header .sessions-table__cell {
+    color: #f5f5f5;
+  }
+
+  .session-device__name {
+    color: #f5f5f5;
+  }
+
+  .session-device__type {
+    color: #636674;
+  }
+
+  .session-revoke {
+    color: #636674;
+
+    &:hover {
+      background: #2a2b32;
+      color: #f5f5f5;
+    }
+  }
+}

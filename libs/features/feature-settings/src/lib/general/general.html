@@ -1,0 +1,199 @@
+<div class="settings-container">
+  <aside class="settings-nav">
+    <nav class="settings-nav__menu">
+      <a routerLink="/settings" routerLinkActive="settings-nav__link--active" [routerLinkActiveOptions]="{exact: true}" class="settings-nav__link">
+        General
+      </a>
+      <a routerLink="/settings/security" routerLinkActive="settings-nav__link--active" class="settings-nav__link">
+        Security
+      </a>
+      <a routerLink="/settings/billing" routerLinkActive="settings-nav__link--active" class="settings-nav__link">
+        Billing
+      </a>
+    </nav>
+  </aside>
+
+  <main class="settings-content">
+    <div class="settings-header">
+      <h1 class="settings-header__title">General Settings</h1>
+      <p class="settings-header__subtitle">Manage your profile and application preferences</p>
+    </div>
+
+    <!-- Profile Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Profile</h2>
+        <p class="settings-section__description">Update your personal information and profile picture</p>
+      </div>
+
+      <div class="settings-section__content">
+        <div class="profile-avatar">
+          <div class="profile-avatar__circle">
+            {{ profileSettings().avatar }}
+          </div>
+          <div class="profile-avatar__actions">
+            <ds-button variant="secondary" size="sm">Change Avatar</ds-button>
+            <button type="button" class="profile-avatar__remove">Remove</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-field__label">First Name</label>
+            <ds-input
+              [value]="profileSettings().firstName"
+              (valueChange)="updateProfile('firstName', $event)"
+              placeholder="Enter first name"
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label">Last Name</label>
+            <ds-input
+              [value]="profileSettings().lastName"
+              (valueChange)="updateProfile('lastName', $event)"
+              placeholder="Enter last name"
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label">Email</label>
+            <ds-input
+              type="email"
+              [value]="profileSettings().email"
+              (valueChange)="updateProfile('email', $event)"
+              placeholder="Enter email"
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label">Phone</label>
+            <ds-input
+              type="tel"
+              [value]="profileSettings().phone"
+              (valueChange)="updateProfile('phone', $event)"
+              placeholder="Enter phone number"
+            />
+          </div>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-field__label">Bio</label>
+          <textarea
+            class="form-field__textarea"
+            [value]="profileSettings().bio"
+            (input)="updateProfile('bio', $any($event.target).value)"
+            placeholder="Tell us about yourself"
+            rows="4"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appearance Section -->
+    <section class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">Appearance</h2>
+        <p class="settings-section__description">Customize how the application looks and feels</p>
+      </div>
+
+      <div class="settings-section__content">
+        <div class="form-field">
+          <label class="form-field__label">Theme</label>
+          <div class="theme-options">
+            <label class="theme-option">
+              <input
+                type="radio"
+                name="theme"
+                value="light"
+                [checked]="appearanceSettings().theme === 'light'"
+                (change)="setTheme('light')"
+                class="theme-option__input"
+              />
+              <span class="theme-option__label">
+                <span class="theme-option__icon">☀️</span>
+                <span class="theme-option__text">Light</span>
+              </span>
+            </label>
+
+            <label class="theme-option">
+              <input
+                type="radio"
+                name="theme"
+                value="dark"
+                [checked]="appearanceSettings().theme === 'dark'"
+                (change)="setTheme('dark')"
+                class="theme-option__input"
+              />
+              <span class="theme-option__label">
+                <span class="theme-option__icon">🌙</span>
+                <span class="theme-option__text">Dark</span>
+              </span>
+            </label>
+
+            <label class="theme-option">
+              <input
+                type="radio"
+                name="theme"
+                value="system"
+                [checked]="appearanceSettings().theme === 'system'"
+                (change)="setTheme('system')"
+                class="theme-option__input"
+              />
+              <span class="theme-option__label">
+                <span class="theme-option__icon">💻</span>
+                <span class="theme-option__text">System</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-field__label">Language</label>
+            <select
+              class="form-field__select"
+              [value]="appearanceSettings().language"
+              (change)="updateAppearance('language', $any($event.target).value)"
+            >
+              @for (lang of languages; track lang.value) {
+                <option [value]="lang.value">{{ lang.label }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label">Timezone</label>
+            <select
+              class="form-field__select"
+              [value]="appearanceSettings().timezone"
+              (change)="updateAppearance('timezone', $any($event.target).value)"
+            >
+              @for (tz of timezones; track tz.value) {
+                <option [value]="tz.value">{{ tz.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <div class="form-field__toggle">
+            <div class="form-field__toggle-info">
+              <label class="form-field__label">Compact Mode</label>
+              <p class="form-field__hint">Reduce spacing and padding for a more condensed layout</p>
+            </div>
+            <ds-toggle
+              [checked]="appearanceSettings().compactMode"
+              (checkedChange)="updateAppearance('compactMode', $event)"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="settings-actions">
+      <ds-button (click)="saveChanges()">Save Changes</ds-button>
+      <ds-button variant="ghost">Cancel</ds-button>
+    </div>
+  </main>
+</div>

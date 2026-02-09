@@ -1,0 +1,605 @@
+// Settings Container Layout (shared)
+.settings-container {
+  display: flex;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+// Settings Navigation (shared)
+.settings-nav {
+  width: 200px;
+  flex-shrink: 0;
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__link {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    border-radius: 6px;
+    color: #4b5675;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 100ms ease;
+
+    &:hover {
+      background: #f9f9f9;
+      color: #1e1e2d;
+    }
+
+    &--active {
+      background: #f1f1f4;
+      color: #1e1e2d;
+      font-weight: 600;
+    }
+  }
+}
+
+// Settings Content (shared)
+.settings-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-header {
+  margin-bottom: 2rem;
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0 0 0.5rem 0;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0;
+  }
+}
+
+// Settings Section (shared)
+.settings-section {
+  background: #fff;
+  border: 1px solid #f1f1f4;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+
+  &__header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin: 0 0 0.25rem 0;
+  }
+
+  &__description {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0;
+  }
+
+  &__content {
+    padding: 1.5rem;
+
+    &--no-padding {
+      padding: 0;
+    }
+  }
+}
+
+// Current Plan
+.current-plan {
+  display: flex;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border: 1px solid #f1f1f4;
+  border-radius: 6px;
+
+  &__info {
+    flex: 1;
+  }
+
+  &__name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin-bottom: 0.5rem;
+  }
+
+  &__price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #6366f1;
+    margin-bottom: 0.5rem;
+  }
+
+  &__period {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #78829d;
+  }
+
+  &__description {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0 0 1.5rem 0;
+  }
+
+  &__features-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin-bottom: 0.75rem;
+  }
+
+  &__features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #4b5675;
+    margin-bottom: 0.5rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    background: #6366f1;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.625rem;
+    flex-shrink: 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+}
+
+// Plans Grid
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #f1f1f4;
+  border-radius: 8px;
+  transition: all 100ms ease;
+
+  &:hover {
+    border-color: #6366f1;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.1);
+  }
+
+  &--current {
+    border-color: #6366f1;
+    background: #f9fafb;
+  }
+
+  &--popular {
+    border-color: #6366f1;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.25rem 0.75rem;
+    background: #6366f1;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+  }
+
+  &__header {
+    margin-bottom: 1.5rem;
+  }
+
+  &__name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin-bottom: 0.5rem;
+  }
+
+  &__price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e1e2d;
+    margin-bottom: 0.5rem;
+  }
+
+  &__period {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #78829d;
+  }
+
+  &__description {
+    font-size: 0.875rem;
+    color: #78829d;
+    margin: 0;
+  }
+
+  &__features {
+    flex: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  &__features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #4b5675;
+    margin-bottom: 0.75rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    background: #6366f1;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.625rem;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  &__action {
+    margin-top: auto;
+  }
+}
+
+// Payment Method
+.payment-method {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border: 1px solid #f1f1f4;
+  border-radius: 6px;
+
+  &__info {
+    flex: 1;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__card-type {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e1e2d;
+  }
+
+  &__card-number {
+    font-size: 1rem;
+    color: #4b5675;
+    font-family: 'Courier New', monospace;
+  }
+
+  &__card-expiry {
+    font-size: 0.875rem;
+    color: #78829d;
+  }
+}
+
+// Invoices Table
+.invoices-table {
+  &__header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 100px;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: #f9f9f9;
+    border-bottom: 1px solid #f1f1f4;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 100px;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #f1f1f4;
+    transition: background 100ms ease;
+
+    &:hover {
+      background: #f9f9f9;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #4b5675;
+
+    &--id {
+      grid-column: 1;
+      font-family: 'Courier New', monospace;
+    }
+
+    &--date {
+      grid-column: 2;
+    }
+
+    &--amount {
+      grid-column: 3;
+      font-weight: 600;
+    }
+
+    &--status {
+      grid-column: 4;
+    }
+
+    &--actions {
+      grid-column: 5;
+      justify-content: flex-end;
+    }
+  }
+
+  &__header &__cell {
+    font-weight: 600;
+    color: #1e1e2d;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+  }
+}
+
+// Invoice Status
+.invoice-status {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 4px;
+  text-transform: capitalize;
+
+  &--paid {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &--pending {
+    background: #fff3e0;
+    color: #f57c00;
+  }
+
+  &--failed {
+    background: #ffebee;
+    color: #c62828;
+  }
+}
+
+// Invoice Download
+.invoice-download {
+  background: none;
+  border: none;
+  color: #6366f1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: all 100ms ease;
+
+  &:hover {
+    background: #f1f1f4;
+  }
+}
+
+// Dark Mode
+:host-context([data-theme='dark']) {
+  .settings-nav__link {
+    color: #9a9cae;
+
+    &:hover {
+      background: #1f2028;
+      color: #f5f5f5;
+    }
+
+    &--active {
+      background: #2a2b32;
+      color: #f5f5f5;
+    }
+  }
+
+  .settings-header__title {
+    color: #f5f5f5;
+  }
+
+  .settings-header__subtitle {
+    color: #636674;
+  }
+
+  .settings-section {
+    background: #1b1c22;
+    border-color: #2a2b32;
+
+    &__header {
+      border-color: #2a2b32;
+    }
+
+    &__title {
+      color: #f5f5f5;
+    }
+
+    &__description {
+      color: #636674;
+    }
+  }
+
+  .current-plan {
+    background: #15161b;
+    border-color: #2a2b32;
+
+    &__name {
+      color: #f5f5f5;
+    }
+
+    &__description {
+      color: #636674;
+    }
+
+    &__features-title {
+      color: #f5f5f5;
+    }
+
+    &__feature {
+      color: #9a9cae;
+    }
+  }
+
+  .plan-card {
+    background: #1b1c22;
+    border-color: #2a2b32;
+
+    &:hover {
+      border-color: #6366f1;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+    }
+
+    &--current {
+      background: #15161b;
+    }
+
+    &__name {
+      color: #f5f5f5;
+    }
+
+    &__price {
+      color: #f5f5f5;
+    }
+
+    &__description {
+      color: #636674;
+    }
+
+    &__feature {
+      color: #9a9cae;
+    }
+  }
+
+  .payment-method {
+    background: #15161b;
+    border-color: #2a2b32;
+
+    &__card-type {
+      color: #f5f5f5;
+    }
+
+    &__card-number {
+      color: #9a9cae;
+    }
+
+    &__card-expiry {
+      color: #636674;
+    }
+  }
+
+  .invoices-table__header {
+    background: #15161b;
+    border-color: #2a2b32;
+  }
+
+  .invoices-table__row {
+    border-color: #2a2b32;
+
+    &:hover {
+      background: #1f2028;
+    }
+  }
+
+  .invoices-table__cell {
+    color: #9a9cae;
+  }
+
+  .invoices-table__header .invoices-table__cell {
+    color: #f5f5f5;
+  }
+
+  .invoice-status {
+    &--paid {
+      background: #1b5e20;
+      color: #a5d6a7;
+    }
+
+    &--pending {
+      background: #e65100;
+      color: #ffcc80;
+    }
+
+    &--failed {
+      background: #b71c1c;
+      color: #ef9a9a;
+    }
+  }
+
+  .invoice-download {
+    color: #6366f1;
+
+    &:hover {
+      background: #2a2b32;
+    }
+  }
+}
