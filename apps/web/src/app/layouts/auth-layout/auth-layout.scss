@@ -1,0 +1,128 @@
+.auth-layout {
+  display: flex;
+  min-height: 100vh;
+
+  &__panel {
+    display: none;
+    width: 50%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+    color: #fff;
+    padding: 3rem;
+    align-items: center;
+    justify-content: center;
+
+    @media (min-width: 1024px) {
+      display: flex;
+    }
+  }
+
+  &__panel-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 40%),
+      radial-gradient(ellipse at 60% 80%, rgba(96,165,250,0.15) 0%, transparent 50%);
+  }
+
+  &__brand {
+    position: relative;
+    z-index: 1;
+    max-width: 440px;
+  }
+
+  &__logo {
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+
+    svg {
+      display: block;
+    }
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 1.0625rem;
+    opacity: 0.8;
+    margin: 0 0 2.5rem;
+    line-height: 1.7;
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+
+  &__feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: var(--ds-color-bg-primary);
+    position: relative;
+  }
+
+  &__form-container {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  &__footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.25rem 2rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--ds-color-text-tertiary);
+  }
+}
