@@ -1,0 +1,18 @@
+// ============================================================
+// TRANSITION / ANIMATION TOKENS
+// ============================================================
+
+$ds-duration: (
+  'fast':    75ms,
+  'normal':  150ms,
+  'slow':    300ms,
+  'slower':  500ms,
+);
+
+$ds-easing: (
+  'linear':      linear,
+  'ease-in':     cubic-bezier(0.4, 0, 1, 1),
+  'ease-out':    cubic-bezier(0, 0, 0.2, 1),
+  'ease-in-out': cubic-bezier(0.4, 0, 0.2, 1),
+  'bounce':      cubic-bezier(0.68, -0.55, 0.265, 1.55),
+);

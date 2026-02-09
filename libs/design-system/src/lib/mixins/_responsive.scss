@@ -1,0 +1,29 @@
+@use '../tokens/breakpoints' as *;
+
+@mixin ds-breakpoint($name) {
+  $value: map-get($ds-breakpoints, $name);
+  @if $value {
+    @media (min-width: #{$value}) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$name}";
+  }
+}
+
+@mixin ds-breakpoint-down($name) {
+  $value: map-get($ds-breakpoints, $name);
+  @if $value {
+    @media (max-width: #{$value - 0.02px}) {
+      @content;
+    }
+  }
+}
+
+@mixin ds-breakpoint-between($min, $max) {
+  $min-val: map-get($ds-breakpoints, $min);
+  $max-val: map-get($ds-breakpoints, $max);
+  @media (min-width: #{$min-val}) and (max-width: #{$max-val - 0.02px}) {
+    @content;
+  }
+}

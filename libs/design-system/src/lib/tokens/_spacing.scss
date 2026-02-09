@@ -1,0 +1,23 @@
+// ============================================================
+// SPACING TOKENS (4px base unit)
+// ============================================================
+
+$ds-spacing-unit: 0.25rem;
+
+$ds-spacing: (
+  '0':   0,
+  '0.5': $ds-spacing-unit * 0.5,
+  '1':   $ds-spacing-unit,
+  '1.5': $ds-spacing-unit * 1.5,
+  '2':   $ds-spacing-unit * 2,
+  '3':   $ds-spacing-unit * 3,
+  '4':   $ds-spacing-unit * 4,
+  '5':   $ds-spacing-unit * 5,
+  '6':   $ds-spacing-unit * 6,
+  '8':   $ds-spacing-unit * 8,
+  '10':  $ds-spacing-unit * 10,
+  '12':  $ds-spacing-unit * 12,
+  '16':  $ds-spacing-unit * 16,
+  '20':  $ds-spacing-unit * 20,
+  '24':  $ds-spacing-unit * 24,
+);

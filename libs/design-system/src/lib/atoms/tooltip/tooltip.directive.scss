@@ -1,0 +1,79 @@
+// ============================================================
+// Tooltip Directive Styles
+// ============================================================
+
+@import '../../tokens/tokens';
+
+.ds-tooltip {
+  position: absolute;
+  z-index: var(--ds-z-index-tooltip);
+  max-width: 320px;
+  padding: var(--ds-spacing-2) var(--ds-spacing-3);
+  background-color: var(--ds-color-bg-inverse);
+  color: var(--ds-color-text-inverse);
+  font-family: var(--ds-font-family-base);
+  font-size: 0.875rem; // 14px
+  font-weight: var(--ds-font-weight-normal);
+  line-height: 1.4;
+  border-radius: var(--ds-border-radius-md);
+  box-shadow: var(--ds-shadow-lg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ds-duration-normal) var(--ds-easing-ease-out);
+  word-wrap: break-word;
+
+  // --- Visible State (with animation) ---
+  &--visible {
+    opacity: 1;
+  }
+
+  // --- Elements ---
+  &__text {
+    display: block;
+  }
+
+  &__arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: var(--ds-color-bg-inverse);
+    transform: rotate(45deg);
+  }
+
+  // --- Position Variants ---
+  &--top {
+    .ds-tooltip__arrow {
+      bottom: -4px;
+      left: 50%;
+      margin-left: -4px;
+    }
+  }
+
+  &--bottom {
+    .ds-tooltip__arrow {
+      top: -4px;
+      left: 50%;
+      margin-left: -4px;
+    }
+  }
+
+  &--left {
+    .ds-tooltip__arrow {
+      right: -4px;
+      top: 50%;
+      margin-top: -4px;
+    }
+  }
+
+  &--right {
+    .ds-tooltip__arrow {
+      left: -4px;
+      top: 50%;
+      margin-top: -4px;
+    }
+  }
+}
+
+// --- Dark Theme Adjustments ---
+// The tooltip already uses inverse colors, so it will adapt automatically
+// to theme changes through the CSS custom properties

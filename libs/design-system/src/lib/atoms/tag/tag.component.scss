@@ -1,0 +1,110 @@
+// ============================================================
+// Tag Component Styles
+// ============================================================
+
+@import '../../tokens/tokens';
+
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-1);
+  padding: 0 var(--ds-spacing-2);
+  border-radius: var(--ds-border-radius-full);
+  font-family: var(--ds-font-family-base);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--ds-duration-fast) var(--ds-easing-ease-out),
+              color var(--ds-duration-fast) var(--ds-easing-ease-out);
+  user-select: none;
+
+  // --- Size Variants ---
+  &--sm {
+    height: 24px;
+    font-size: 0.75rem; // 12px
+  }
+
+  &--md {
+    height: 28px;
+    font-size: 0.8125rem; // 13px
+  }
+
+  // --- Color Variants (Subtle backgrounds with darker text) ---
+  &--primary {
+    background-color: var(--ds-color-info-subtle);
+    color: var(--ds-color-info);
+  }
+
+  &--success {
+    background-color: var(--ds-color-success-subtle);
+    color: var(--ds-color-success);
+  }
+
+  &--warning {
+    background-color: var(--ds-color-warning-subtle);
+    color: var(--ds-color-warning);
+  }
+
+  &--danger {
+    background-color: var(--ds-color-danger-subtle);
+    color: var(--ds-color-danger);
+  }
+
+  &--info {
+    background-color: var(--ds-color-info-subtle);
+    color: var(--ds-color-info);
+  }
+
+  &--neutral {
+    background-color: var(--ds-color-bg-tertiary);
+    color: var(--ds-color-text-secondary);
+  }
+
+  // --- Elements ---
+  &__text {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__remove {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-left: var(--ds-spacing-0-5);
+    margin-right: calc(var(--ds-spacing-0-5) * -1);
+    border-radius: var(--ds-border-radius-full);
+    cursor: pointer;
+    transition: background-color var(--ds-duration-fast) var(--ds-easing-ease-out),
+                opacity var(--ds-duration-fast) var(--ds-easing-ease-out);
+    opacity: 0.7;
+
+    &:hover {
+      opacity: 1;
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    &:focus-visible {
+      opacity: 1;
+      background-color: rgba(0, 0, 0, 0.1);
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 1px;
+    }
+
+    &:active {
+      background-color: rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  &__remove-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  // --- Removable State ---
+  &--removable {
+    padding-right: var(--ds-spacing-1-5);
+  }
+}

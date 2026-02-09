@@ -1,0 +1,239 @@
+// ============================================================
+// BUTTON COMPONENT - BEM SCSS
+// ============================================================
+
+@use '../../tokens/colors' as *;
+@use '../../tokens/spacing' as *;
+@use '../../tokens/transitions' as *;
+@use '../../tokens/borders' as *;
+@use '../../tokens/shadows' as *;
+@use '../../tokens/typography' as *;
+
+// --- Base Button ---
+.ds-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: map-get($ds-spacing, '2');
+  border: 1px solid transparent;
+  border-radius: map-get($ds-border-radius, 'xl');
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition:
+    background-color map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out'),
+    border-color map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out'),
+    color map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out'),
+    box-shadow map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out'),
+    transform map-get($ds-duration, 'fast') map-get($ds-easing, 'ease-in-out');
+
+  // Remove default button styles
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  outline: none;
+
+  // Focus visible styles for accessibility
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  // Active state - very subtle
+  &:active:not(:disabled):not(.ds-button--disabled) {
+    opacity: 0.9;
+  }
+}
+
+// --- Size Modifiers ---
+.ds-button--sm {
+  height: 32px;
+  padding: 0 map-get($ds-spacing, '3');
+  font-size: 0.875rem;
+
+  &.ds-button--icon-only {
+    width: 32px;
+    padding: 0;
+  }
+}
+
+.ds-button--md {
+  height: 40px;
+  padding: 0 map-get($ds-spacing, '4');
+  font-size: 0.875rem;
+
+  &.ds-button--icon-only {
+    width: 40px;
+    padding: 0;
+  }
+}
+
+.ds-button--lg {
+  height: 48px;
+  padding: 0 map-get($ds-spacing, '6');
+  font-size: 1rem;
+
+  &.ds-button--icon-only {
+    width: 48px;
+    padding: 0;
+  }
+}
+
+// --- Variant Modifiers ---
+
+// Primary Variant
+.ds-button--primary {
+  background-color: var(--ds-color-primary);
+  border-color: var(--ds-color-primary);
+  color: var(--ds-color-text-inverse);
+
+  &:hover:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-primary-hover);
+    border-color: var(--ds-color-primary-hover);
+  }
+
+  &:active:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-primary-active);
+    border-color: var(--ds-color-primary-active);
+  }
+}
+
+// Secondary Variant
+.ds-button--secondary {
+  background-color: var(--ds-color-bg-secondary);
+  border-color: var(--ds-color-border-primary);
+  color: var(--ds-color-text-primary);
+
+  &:hover:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-bg-tertiary);
+    border-color: var(--ds-color-border-secondary);
+  }
+
+  &:active:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-border-primary);
+  }
+}
+
+// Ghost Variant
+.ds-button--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--ds-color-text-primary);
+
+  &:hover:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-bg-secondary);
+  }
+
+  &:active:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-bg-tertiary);
+  }
+}
+
+// Danger Variant
+.ds-button--danger {
+  background-color: var(--ds-color-danger);
+  border-color: var(--ds-color-danger);
+  color: var(--ds-color-text-inverse);
+
+  &:hover:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-danger-hover);
+    border-color: var(--ds-color-danger-hover);
+  }
+
+  &:active:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-danger-hover);
+    filter: brightness(0.9);
+  }
+}
+
+// Success Variant
+.ds-button--success {
+  background-color: var(--ds-color-success);
+  border-color: var(--ds-color-success);
+  color: var(--ds-color-text-inverse);
+
+  &:hover:not(:disabled):not(.ds-button--disabled) {
+    filter: brightness(1.1);
+  }
+
+  &:active:not(:disabled):not(.ds-button--disabled) {
+    filter: brightness(0.9);
+  }
+}
+
+// CTA Variant (same as primary)
+.ds-button--cta {
+  background-color: var(--ds-color-primary);
+  border-color: var(--ds-color-primary);
+  color: var(--ds-color-text-inverse);
+
+  &:hover:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-primary-hover);
+    border-color: var(--ds-color-primary-hover);
+  }
+
+  &:active:not(:disabled):not(.ds-button--disabled) {
+    background-color: var(--ds-color-primary-active);
+    border-color: var(--ds-color-primary-active);
+  }
+}
+
+// --- State Modifiers ---
+
+// Disabled State
+.ds-button--disabled,
+.ds-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+// Loading State
+.ds-button--loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+// Full Width
+.ds-button--full-width {
+  width: 100%;
+}
+
+// Icon Only
+.ds-button--icon-only {
+  flex-shrink: 0;
+  padding: 0;
+}
+
+// --- Button Elements ---
+
+// Spinner Container
+.ds-button__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Button Content
+.ds-button__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: map-get($ds-spacing, '2');
+  transition: opacity map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out');
+
+  &--hidden {
+    opacity: 0;
+  }
+}

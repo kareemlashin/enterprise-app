@@ -1,0 +1,155 @@
+// ============================================================
+// TOGGLE COMPONENT - BEM SCSS
+// ============================================================
+
+@use '../../tokens/colors' as *;
+@use '../../tokens/spacing' as *;
+@use '../../tokens/transitions' as *;
+@use '../../tokens/borders' as *;
+
+// --- Base Toggle ---
+.ds-toggle {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+
+  &:focus-within {
+    .ds-toggle__switch {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// --- Label Position Modifiers ---
+.ds-toggle--label-left {
+  flex-direction: row-reverse;
+
+  .ds-toggle__label--left {
+    margin-left: 0;
+    margin-right: map-get($ds-spacing, '2');
+  }
+}
+
+.ds-toggle--label-right {
+  flex-direction: row;
+
+  .ds-toggle__label--right {
+    margin-left: map-get($ds-spacing, '2');
+    margin-right: 0;
+  }
+}
+
+// --- State Modifiers ---
+.ds-toggle--disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+// --- Toggle Elements ---
+
+// Hidden Native Input
+.ds-toggle__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// Toggle Switch Container
+.ds-toggle__switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--ds-color-border-secondary);
+  transition:
+    background-color map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out'),
+    border-color map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out');
+  cursor: pointer;
+
+  &:hover:not(.ds-toggle__switch--disabled) {
+    background-color: var(--ds-color-border-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  // Small size
+  &--sm {
+    width: 36px;
+    height: 20px;
+  }
+
+  // Medium size (default)
+  &--md {
+    width: 44px;
+    height: 24px;
+  }
+
+  // Checked state
+  &--checked {
+    background-color: var(--ds-color-primary);
+
+    &:hover:not(.ds-toggle__switch--disabled) {
+      background-color: var(--ds-color-primary-hover);
+    }
+  }
+
+  // Disabled state
+  &--disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+// Toggle Thumb
+.ds-toggle__thumb {
+  position: absolute;
+  background-color: var(--ds-color-text-inverse);
+  border-radius: 9999px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  transition: transform map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out');
+
+  // Small size
+  &--sm {
+    width: 16px;
+    height: 16px;
+    left: 2px;
+  }
+
+  // Medium size (default)
+  &--md {
+    width: 20px;
+    height: 20px;
+    left: 2px;
+  }
+
+  // Checked state - move thumb to right
+  &--checked.ds-toggle__thumb--sm {
+    transform: translateX(16px);
+  }
+
+  &--checked.ds-toggle__thumb--md {
+    transform: translateX(20px);
+  }
+}
+
+// Toggle Label
+.ds-toggle__label {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ds-color-text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}

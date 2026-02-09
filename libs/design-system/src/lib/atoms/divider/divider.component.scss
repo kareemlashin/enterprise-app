@@ -1,0 +1,203 @@
+@use '../../tokens/colors' as colors;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+
+.ds-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  box-sizing: border-box;
+
+  // Orientation modifiers - Horizontal
+  &--horizontal {
+    width: 100%;
+    flex-direction: row;
+
+    &.ds-divider--spacing-sm {
+      margin-block: map-get(spacing.$ds-spacing, '2');
+    }
+
+    &.ds-divider--spacing-md {
+      margin-block: map-get(spacing.$ds-spacing, '4');
+    }
+
+    &.ds-divider--spacing-lg {
+      margin-block: map-get(spacing.$ds-spacing, '6');
+    }
+  }
+
+  // Orientation modifiers - Vertical
+  &--vertical {
+    height: 100%;
+    min-height: 24px;
+    flex-direction: column;
+    align-self: stretch;
+
+    &.ds-divider--spacing-sm {
+      margin-inline: map-get(spacing.$ds-spacing, '2');
+    }
+
+    &.ds-divider--spacing-md {
+      margin-inline: map-get(spacing.$ds-spacing, '4');
+    }
+
+    &.ds-divider--spacing-lg {
+      margin-inline: map-get(spacing.$ds-spacing, '6');
+    }
+  }
+
+  // Elements - Line (unlabeled)
+  &__line {
+    border: 0;
+    background-color: transparent;
+    margin: 0;
+    flex: 1;
+  }
+
+  &--horizontal &__line {
+    width: 100%;
+    height: 0;
+    border-top-width: 1px;
+    border-top-color: var(--ds-color-border-primary, #e5e7eb);
+  }
+
+  &--vertical &__line {
+    width: 0;
+    height: 100%;
+    border-left-width: 1px;
+    border-left-color: var(--ds-color-border-primary, #e5e7eb);
+  }
+
+  // Variant modifiers for line
+  &--solid &__line {
+    border-style: solid;
+  }
+
+  &--dashed &__line {
+    border-style: dashed;
+  }
+
+  &--dotted &__line {
+    border-style: dotted;
+  }
+
+  // Elements - Label
+  &__label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: map-get(typography.$ds-font-sizes, 'sm');
+    font-weight: map-get(typography.$ds-font-weights, 'medium');
+    color: var(--ds-color-text-secondary, #6b7280);
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      background-color: var(--ds-color-border-primary, #e5e7eb);
+    }
+  }
+
+  // Labeled horizontal divider
+  &--horizontal.ds-divider--labeled &__label {
+    &::before,
+    &::after {
+      height: 1px;
+      min-width: map-get(spacing.$ds-spacing, '4');
+    }
+
+    &::before {
+      margin-right: map-get(spacing.$ds-spacing, '3');
+    }
+
+    &::after {
+      margin-left: map-get(spacing.$ds-spacing, '3');
+    }
+  }
+
+  // Labeled vertical divider
+  &--vertical.ds-divider--labeled &__label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+
+    &::before,
+    &::after {
+      width: 1px;
+      min-height: map-get(spacing.$ds-spacing, '4');
+    }
+
+    &::before {
+      margin-bottom: map-get(spacing.$ds-spacing, '3');
+    }
+
+    &::after {
+      margin-top: map-get(spacing.$ds-spacing, '3');
+    }
+  }
+
+  // Variant styles for labeled dividers (applied to pseudo-elements)
+  &--solid.ds-divider--labeled &__label {
+    &::before,
+    &::after {
+      // Solid is default, no additional styles needed
+    }
+  }
+
+  &--dashed.ds-divider--labeled &__label {
+    &::before,
+    &::after {
+      background-image: linear-gradient(
+        to right,
+        var(--ds-color-border-primary, #e5e7eb) 50%,
+        transparent 50%
+      );
+      background-size: 8px 1px;
+      background-repeat: repeat-x;
+      background-color: transparent;
+    }
+  }
+
+  &--vertical.ds-divider--dashed.ds-divider--labeled &__label {
+    &::before,
+    &::after {
+      background-image: linear-gradient(
+        to bottom,
+        var(--ds-color-border-primary, #e5e7eb) 50%,
+        transparent 50%
+      );
+      background-size: 1px 8px;
+      background-repeat: repeat-y;
+    }
+  }
+
+  &--dotted.ds-divider--labeled &__label {
+    &::before,
+    &::after {
+      background-image: radial-gradient(
+        circle,
+        var(--ds-color-border-primary, #e5e7eb) 1px,
+        transparent 1px
+      );
+      background-size: 6px 1px;
+      background-repeat: repeat-x;
+      background-color: transparent;
+      background-position: 0 center;
+    }
+  }
+
+  &--vertical.ds-divider--dotted.ds-divider--labeled &__label {
+    &::before,
+    &::after {
+      background-image: radial-gradient(
+        circle,
+        var(--ds-color-border-primary, #e5e7eb) 1px,
+        transparent 1px
+      );
+      background-size: 1px 6px;
+      background-repeat: repeat-y;
+      background-position: center 0;
+    }
+  }
+}

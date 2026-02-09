@@ -1,0 +1,9 @@
+@if (dot()) {
+  <span class="ds-badge__dot"></span>
+} @else if (count() !== null) {
+  <span class="ds-badge__count">{{ displayCount() }}</span>
+} @else {
+  <span class="ds-badge__content">
+    <ng-content></ng-content>
+  </span>
+}

@@ -1,0 +1,262 @@
+// ============================================================
+// CHECKBOX COMPONENT STYLES
+// BEM naming with CSS custom properties & custom checkmark SVG
+// ============================================================
+
+@use '../../../lib/tokens/colors' as *;
+@use '../../../lib/tokens/borders' as *;
+@use '../../../lib/tokens/spacing' as *;
+
+// --- CSS Custom Properties ---
+:root {
+  // Colors
+  --ds-color-primary: #{map-get($ds-colors-light, 'color-primary')};
+  --ds-color-primary-hover: #{map-get($ds-colors-light, 'color-primary-hover')};
+  --ds-color-checkbox-bg: #{map-get($ds-colors-light, 'color-input-bg')};
+  --ds-color-checkbox-border: #{map-get($ds-colors-light, 'color-input-border')};
+  --ds-color-checkbox-checked-bg: #{map-get($ds-colors-light, 'color-primary')};
+  --ds-color-checkbox-checked-border: #{map-get($ds-colors-light, 'color-primary')};
+  --ds-color-text-primary: #{map-get($ds-colors-light, 'color-text-primary')};
+  --ds-color-text-disabled: #{map-get($ds-colors-light, 'color-text-disabled')};
+
+  // Focus ring
+  --ds-checkbox-focus-ring-width: 3px;
+  --ds-checkbox-focus-ring-color: #{rgba(map-get($ds-colors-light, 'color-border-focus'), 0.2)};
+
+  // Sizing
+  --ds-checkbox-size-sm: 16px;
+  --ds-checkbox-size-md: 20px;
+
+  // Spacing
+  --ds-checkbox-gap-sm: #{map-get($ds-spacing, '2')};
+  --ds-checkbox-gap-md: #{map-get($ds-spacing, '3')};
+
+  // Border
+  --ds-checkbox-border-width: #{map-get($ds-border-widths, 'thin')};
+  --ds-checkbox-border-radius: #{map-get($ds-border-radius, 'sm')};
+
+  // Icon
+  --ds-checkbox-icon-color: #{map-get($ds-colors-light, 'color-text-inverse')};
+}
+
+[data-theme='dark'] {
+  --ds-color-primary: #{map-get($ds-colors-dark, 'color-primary')};
+  --ds-color-primary-hover: #{map-get($ds-colors-dark, 'color-primary-hover')};
+  --ds-color-checkbox-bg: #{map-get($ds-colors-dark, 'color-input-bg')};
+  --ds-color-checkbox-border: #{map-get($ds-colors-dark, 'color-input-border')};
+  --ds-color-checkbox-checked-bg: #{map-get($ds-colors-dark, 'color-primary')};
+  --ds-color-checkbox-checked-border: #{map-get($ds-colors-dark, 'color-primary')};
+  --ds-color-text-primary: #{map-get($ds-colors-dark, 'color-text-primary')};
+  --ds-color-text-disabled: #{map-get($ds-colors-dark, 'color-text-disabled')};
+  --ds-checkbox-focus-ring-color: #{rgba(map-get($ds-colors-dark, 'color-border-focus'), 0.3)};
+  --ds-checkbox-icon-color: #{map-get($ds-colors-dark, 'color-text-inverse')};
+}
+
+// --- Component Root ---
+.ds-checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  position: relative;
+
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+// --- Label Container ---
+.ds-checkbox__label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  &--sm {
+    gap: var(--ds-checkbox-gap-sm);
+  }
+
+  &--md {
+    gap: var(--ds-checkbox-gap-md);
+  }
+}
+
+// --- Native Input (Visually Hidden) ---
+.ds-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+  opacity: 0;
+}
+
+// --- Custom Checkbox Box ---
+.ds-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  position: relative;
+
+  background-color: var(--ds-color-checkbox-bg);
+  border: var(--ds-checkbox-border-width) solid var(--ds-color-checkbox-border);
+  border-radius: var(--ds-checkbox-border-radius);
+
+  transition:
+    background-color 150ms ease-in-out,
+    border-color 150ms ease-in-out,
+    box-shadow 150ms ease-in-out;
+
+  // Size modifiers
+  &--sm {
+    width: var(--ds-checkbox-size-sm);
+    height: var(--ds-checkbox-size-sm);
+  }
+
+  &--md {
+    width: var(--ds-checkbox-size-md);
+    height: var(--ds-checkbox-size-md);
+  }
+
+  // Hover state (when not disabled)
+  .ds-checkbox__label:hover:not(.ds-checkbox__label--disabled) & {
+    border-color: var(--ds-color-primary);
+  }
+
+  // Focused state
+  &--focused {
+    box-shadow: 0 0 0 var(--ds-checkbox-focus-ring-width) var(--ds-checkbox-focus-ring-color);
+  }
+
+  // Checked state
+  &--checked {
+    background-color: var(--ds-color-checkbox-checked-bg);
+    border-color: var(--ds-color-checkbox-checked-border);
+
+    .ds-checkbox__label:hover:not(.ds-checkbox__label--disabled) & {
+      background-color: var(--ds-color-primary-hover);
+      border-color: var(--ds-color-primary-hover);
+    }
+  }
+
+  // Indeterminate state
+  &--indeterminate {
+    background-color: var(--ds-color-checkbox-checked-bg);
+    border-color: var(--ds-color-checkbox-checked-border);
+
+    .ds-checkbox__label:hover:not(.ds-checkbox__label--disabled) & {
+      background-color: var(--ds-color-primary-hover);
+      border-color: var(--ds-color-primary-hover);
+    }
+  }
+
+  // Disabled state
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+// --- Checkmark Icon ---
+.ds-checkbox__checkmark {
+  width: 100%;
+  height: 100%;
+  color: var(--ds-checkbox-icon-color);
+  padding: 2px;
+  animation: checkmark-scale 150ms ease-out;
+
+  @keyframes checkmark-scale {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+// --- Indeterminate Icon ---
+.ds-checkbox__indeterminate {
+  width: 100%;
+  height: 100%;
+  color: var(--ds-checkbox-icon-color);
+  padding: 2px;
+  animation: indeterminate-scale 150ms ease-out;
+
+  @keyframes indeterminate-scale {
+    0% {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+}
+
+// --- Text Label ---
+.ds-checkbox__text {
+  color: var(--ds-color-text-primary);
+  line-height: 1.5;
+
+  &--sm {
+    font-size: 0.8125rem;
+  }
+
+  &--md {
+    font-size: 0.875rem;
+  }
+
+  .ds-checkbox--disabled & {
+    color: var(--ds-color-text-disabled);
+  }
+}
+
+// --- Content Projection Slot ---
+.ds-checkbox__content {
+  color: var(--ds-color-text-primary);
+  line-height: 1.5;
+  font-size: 0.875rem;
+
+  // Hide when empty
+  &:empty {
+    display: none;
+  }
+
+  .ds-checkbox--disabled & {
+    color: var(--ds-color-text-disabled);
+  }
+}
+
+// --- Accessibility ---
+@media (prefers-reduced-motion: reduce) {
+  .ds-checkbox__box {
+    transition: none;
+  }
+
+  .ds-checkbox__checkmark,
+  .ds-checkbox__indeterminate {
+    animation: none;
+  }
+}
+
+// --- Focus Visible (Keyboard Navigation) ---
+.ds-checkbox__input:focus-visible + .ds-checkbox__box {
+  box-shadow: 0 0 0 var(--ds-checkbox-focus-ring-width) var(--ds-checkbox-focus-ring-color);
+}

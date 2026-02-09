@@ -1,0 +1,27 @@
+<svg
+  [class]="cssClasses()"
+  [attr.width]="svgSize()"
+  [attr.height]="svgSize()"
+  [attr.viewBox]="'0 0 ' + svgSize() + ' ' + svgSize()"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="status"
+  aria-live="polite"
+  aria-label="Loading"
+>
+  <circle
+    class="ds-spinner__circle ds-spinner__circle--track"
+    [attr.cx]="circleCenter()"
+    [attr.cy]="circleCenter()"
+    [attr.r]="circleRadius()"
+    [attr.stroke-width]="strokeWidth()"
+  />
+  <circle
+    class="ds-spinner__circle ds-spinner__circle--animated"
+    [attr.cx]="circleCenter()"
+    [attr.cy]="circleCenter()"
+    [attr.r]="circleRadius()"
+    [attr.stroke-width]="strokeWidth()"
+    stroke-linecap="round"
+  />
+</svg>

@@ -1,0 +1,114 @@
+// ============================================================
+// LINK COMPONENT - BEM SCSS
+// ============================================================
+
+@use '../../tokens/colors' as *;
+@use '../../tokens/spacing' as *;
+@use '../../tokens/transitions' as *;
+@use '../../tokens/typography' as *;
+
+// --- Base Link ---
+.ds-link {
+  display: inline-flex;
+  align-items: center;
+  gap: map-get($ds-spacing, '1');
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out'),
+    text-decoration map-get($ds-duration, 'normal') map-get($ds-easing, 'ease-in-out');
+
+  // Focus visible styles for accessibility
+  &:focus-visible {
+    outline: 2px solid var(--ds-color-border-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+// --- Variant Modifiers ---
+
+// Default Variant
+.ds-link--default {
+  color: var(--ds-color-text-link);
+
+  &:hover:not(.ds-link--disabled) {
+    color: var(--ds-color-text-link-hover);
+    text-decoration: underline;
+  }
+
+  &:active:not(.ds-link--disabled) {
+    color: var(--ds-color-primary-active);
+  }
+}
+
+// Subtle Variant
+.ds-link--subtle {
+  color: var(--ds-color-text-secondary);
+
+  &:hover:not(.ds-link--disabled) {
+    color: var(--ds-color-text-primary);
+    text-decoration: underline;
+  }
+
+  &:active:not(.ds-link--disabled) {
+    color: var(--ds-color-text-primary);
+  }
+}
+
+// Nav Variant (for navigation links)
+.ds-link--nav {
+  color: var(--ds-color-text-primary);
+  font-weight: 400;
+
+  &:hover:not(.ds-link--disabled) {
+    color: var(--ds-color-primary);
+  }
+
+  &:active:not(.ds-link--disabled) {
+    color: var(--ds-color-primary-active);
+  }
+}
+
+// --- State Modifiers ---
+
+// Disabled State
+.ds-link--disabled {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+// External Link
+.ds-link--external {
+  .ds-link__icon {
+    flex-shrink: 0;
+    transition: transform map-get($ds-duration, 'fast') map-get($ds-easing, 'ease-in-out');
+  }
+
+  &:hover:not(.ds-link--disabled) {
+    .ds-link__icon {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+// --- Link Elements ---
+
+// Content Wrapper
+.ds-link__content {
+  display: inline-flex;
+  align-items: center;
+}
+
+// External Icon
+.ds-link__icon {
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}

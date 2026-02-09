@@ -1,0 +1,79 @@
+<label
+  class="ds-checkbox__label"
+  [class.ds-checkbox__label--sm]="size() === 'sm'"
+  [class.ds-checkbox__label--md]="size() === 'md'"
+  [class.ds-checkbox__label--disabled]="disabled()"
+  (click)="onLabelClick($event)"
+>
+  <input
+    #checkboxInput
+    type="checkbox"
+    class="ds-checkbox__input"
+    [checked]="internalChecked()"
+    [disabled]="disabled()"
+    [attr.aria-checked]="indeterminate() ? 'mixed' : internalChecked()"
+    [attr.aria-disabled]="disabled()"
+    (change)="onCheckboxChange($event)"
+    (focus)="onFocus()"
+    (blur)="onBlur()"
+  />
+
+  <span
+    class="ds-checkbox__box"
+    [class.ds-checkbox__box--sm]="size() === 'sm'"
+    [class.ds-checkbox__box--md]="size() === 'md'"
+    [class.ds-checkbox__box--checked]="internalChecked()"
+    [class.ds-checkbox__box--indeterminate]="indeterminate()"
+    [class.ds-checkbox__box--disabled]="disabled()"
+    [class.ds-checkbox__box--focused]="isFocused()"
+  >
+    @if (showCheckmark()) {
+      <svg
+        class="ds-checkbox__checkmark"
+        viewBox="0 0 16 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M13 4L6 11L3 8"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    }
+
+    @if (showIndeterminate()) {
+      <svg
+        class="ds-checkbox__indeterminate"
+        viewBox="0 0 16 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 8H12"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    }
+  </span>
+
+  @if (label()) {
+    <span
+      class="ds-checkbox__text"
+      [class.ds-checkbox__text--sm]="size() === 'sm'"
+      [class.ds-checkbox__text--md]="size() === 'md'"
+    >
+      {{ label() }}
+    </span>
+  }
+
+  <span class="ds-checkbox__content">
+    <ng-content />
+  </span>
+</label>

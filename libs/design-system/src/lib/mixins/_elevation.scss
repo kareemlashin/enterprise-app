@@ -1,0 +1,12 @@
+@mixin ds-shadow($level: 'md') {
+  box-shadow: var(--ds-shadow-#{$level});
+}
+
+@mixin ds-elevation($level: 1) {
+  @if $level == 0 { box-shadow: var(--ds-shadow-none); }
+  @else if $level == 1 { box-shadow: var(--ds-shadow-sm); }
+  @else if $level == 2 { box-shadow: var(--ds-shadow-md); }
+  @else if $level == 3 { box-shadow: var(--ds-shadow-lg); }
+  @else if $level == 4 { box-shadow: var(--ds-shadow-xl); }
+  @else if $level == 5 { box-shadow: var(--ds-shadow-2xl); }
+}

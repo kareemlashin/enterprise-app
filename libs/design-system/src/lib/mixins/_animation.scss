@@ -1,0 +1,11 @@
+@mixin ds-transition($properties: all, $speed: 'normal') {
+  transition: #{$properties} var(--ds-duration-#{$speed}) var(--ds-easing-ease-in-out);
+}
+
+@mixin ds-transition-fast($properties: all) {
+  transition: #{$properties} var(--ds-duration-fast) var(--ds-easing-ease-in-out);
+}
+
+@mixin ds-transition-slow($properties: all) {
+  transition: #{$properties} var(--ds-duration-slow) var(--ds-easing-ease-in-out);
+}

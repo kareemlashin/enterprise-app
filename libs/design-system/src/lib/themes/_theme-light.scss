@@ -1,0 +1,51 @@
+@use '../tokens/colors' as *;
+@use '../tokens/typography' as *;
+@use '../tokens/spacing' as *;
+@use '../tokens/shadows' as *;
+@use '../tokens/borders' as *;
+@use '../tokens/transitions' as *;
+
+:root,
+[data-theme='light'] {
+  // Colors
+  @each $name, $value in $ds-colors-light {
+    --ds-#{$name}: #{$value};
+  }
+
+  // Shadows
+  @each $name, $value in $ds-shadows-light {
+    --ds-shadow-#{$name}: #{$value};
+  }
+
+  // Typography
+  --ds-font-family-sans: #{$ds-font-family-sans};
+  --ds-font-family-mono: #{$ds-font-family-mono};
+
+  @each $name, $value in $ds-font-sizes {
+    --ds-font-size-#{$name}: #{$value};
+  }
+  @each $name, $value in $ds-font-weights {
+    --ds-font-weight-#{$name}: #{$value};
+  }
+  @each $name, $value in $ds-line-heights {
+    --ds-line-height-#{$name}: #{$value};
+  }
+
+  // Spacing
+  @each $name, $value in $ds-spacing {
+    --ds-spacing-#{$name}: #{$value};
+  }
+
+  // Border Radius
+  @each $name, $value in $ds-border-radius {
+    --ds-radius-#{$name}: #{$value};
+  }
+
+  // Transitions
+  @each $name, $value in $ds-duration {
+    --ds-duration-#{$name}: #{$value};
+  }
+  @each $name, $value in $ds-easing {
+    --ds-easing-#{$name}: #{$value};
+  }
+}

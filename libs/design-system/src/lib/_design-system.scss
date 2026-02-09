@@ -1,0 +1,8 @@
+// ============================================================
+// DESIGN SYSTEM SCSS ENTRY POINT
+// Import this in component SCSS files to access tokens & mixins
+// Usage: @use '@enterprise/design-system' as ds;
+// ============================================================
+
+@forward 'tokens/tokens';
+@forward 'mixins/mixins';

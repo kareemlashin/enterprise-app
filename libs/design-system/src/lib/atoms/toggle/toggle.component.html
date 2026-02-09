@@ -1,0 +1,30 @@
+<label [class]="cssClasses()">
+  @if (label() && labelPosition() === 'left') {
+    <span class="ds-toggle__label ds-toggle__label--left">{{ label() }}</span>
+  }
+
+  <div
+    [class]="switchClasses()"
+    role="switch"
+    [attr.aria-checked]="checked()"
+    [attr.aria-disabled]="disabled()"
+    [attr.aria-label]="label() || 'Toggle switch'"
+    [attr.tabindex]="disabled() ? -1 : 0"
+    (click)="handleToggle()"
+    (keydown)="handleKeydown($event)"
+  >
+    <input
+      type="checkbox"
+      class="ds-toggle__input"
+      [checked]="checked()"
+      [disabled]="disabled()"
+      [attr.aria-hidden]="true"
+      tabindex="-1"
+    />
+    <span [class]="thumbClasses()"></span>
+  </div>
+
+  @if (label() && labelPosition() === 'right') {
+    <span class="ds-toggle__label ds-toggle__label--right">{{ label() }}</span>
+  }
+</label>

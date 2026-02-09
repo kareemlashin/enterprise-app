@@ -1,0 +1,105 @@
+@use '../../tokens/colors' as colors;
+@use '../../tokens/spacing' as spacing;
+@use '../../tokens/typography' as typography;
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family: map-get(typography.$ds-font-sizes, 'base');
+  font-weight: map-get(typography.$ds-font-weights, 'medium');
+  line-height: 1;
+  transition: all 0.15s ease-in-out;
+  box-sizing: border-box;
+
+  // Size modifiers
+  &--sm {
+    height: 20px;
+    padding-inline: map-get(spacing.$ds-spacing, '2');
+    font-size: map-get(typography.$ds-font-sizes, 'xs');
+    gap: map-get(spacing.$ds-spacing, '1');
+  }
+
+  &--md {
+    height: 24px;
+    padding-inline: map-get(spacing.$ds-spacing, '3');
+    font-size: map-get(typography.$ds-font-sizes, 'sm');
+    gap: map-get(spacing.$ds-spacing, '1.5');
+  }
+
+  // Dot modifier
+  &--dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    min-height: 8px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  // Count modifier
+  &--count {
+    min-width: 20px;
+
+    &.ds-badge--md {
+      min-width: 24px;
+    }
+  }
+
+  // Variant modifiers - Primary
+  &--primary {
+    background-color: var(--ds-color-primary, #2563eb);
+    color: var(--ds-color-text-inverse, #ffffff);
+  }
+
+  // Variant modifiers - Success
+  &--success {
+    background-color: var(--ds-color-success, #16a34a);
+    color: var(--ds-color-text-inverse, #ffffff);
+  }
+
+  // Variant modifiers - Warning
+  &--warning {
+    background-color: var(--ds-color-warning, #d97706);
+    color: var(--ds-color-text-inverse, #ffffff);
+  }
+
+  // Variant modifiers - Danger
+  &--danger {
+    background-color: var(--ds-color-danger, #dc2626);
+    color: var(--ds-color-text-inverse, #ffffff);
+  }
+
+  // Variant modifiers - Info
+  &--info {
+    background-color: var(--ds-color-info, #2563eb);
+    color: var(--ds-color-text-inverse, #ffffff);
+  }
+
+  // Variant modifiers - Neutral
+  &--neutral {
+    background-color: var(--ds-color-bg-tertiary, #f3f4f6);
+    color: var(--ds-color-text-primary, #111827);
+  }
+
+  // Elements
+  &__dot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  &__count {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+  }
+}

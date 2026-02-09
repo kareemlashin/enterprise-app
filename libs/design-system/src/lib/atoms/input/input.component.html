@@ -1,0 +1,21 @@
+<input
+  #inputEl
+  class="ds-input"
+  [class.ds-input--sm]="size() === 'sm'"
+  [class.ds-input--md]="size() === 'md'"
+  [class.ds-input--lg]="size() === 'lg'"
+  [class.ds-input--error]="error()"
+  [class.ds-input--disabled]="disabled()"
+  [class.ds-input--readonly]="readonly()"
+  [class.ds-input--focused]="isFocused()"
+  [type]="type()"
+  [placeholder]="placeholder()"
+  [value]="internalValue()"
+  [disabled]="disabled()"
+  [readonly]="readonly()"
+  [attr.aria-invalid]="error()"
+  [attr.aria-disabled]="disabled()"
+  (input)="onInputChange($event)"
+  (focus)="onFocus($event)"
+  (blur)="onBlur($event)"
+/>

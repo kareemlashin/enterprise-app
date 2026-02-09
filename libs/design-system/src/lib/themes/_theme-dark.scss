@@ -1,0 +1,11 @@
+@use '../tokens/colors' as *;
+@use '../tokens/shadows' as *;
+
+[data-theme='dark'] {
+  @each $name, $value in $ds-colors-dark {
+    --ds-#{$name}: #{$value};
+  }
+  @each $name, $value in $ds-shadows-dark {
+    --ds-shadow-#{$name}: #{$value};
+  }
+}

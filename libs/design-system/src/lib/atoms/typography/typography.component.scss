@@ -1,0 +1,173 @@
+// ============================================================
+// TYPOGRAPHY ATOM COMPONENT - BEM STYLES
+// ============================================================
+
+.ds-text {
+  // Base styles
+  margin: 0;
+  padding: 0;
+  font-family: var(--ds-font-family-sans);
+  color: var(--ds-color-text-primary);
+  transition: color var(--ds-duration-fast, 150ms) var(--ds-easing-standard, ease);
+
+  // ==================== VARIANT MODIFIERS ====================
+
+  // Heading 1
+  &--h1 {
+    font-size: var(--ds-font-size-5xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-line-height-tight);
+    letter-spacing: -0.025em;
+  }
+
+  // Heading 2
+  &--h2 {
+    font-size: var(--ds-font-size-4xl);
+    font-weight: var(--ds-font-weight-bold);
+    line-height: var(--ds-line-height-tight);
+    letter-spacing: -0.025em;
+  }
+
+  // Heading 3
+  &--h3 {
+    font-size: var(--ds-font-size-3xl);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-line-height-snug);
+    letter-spacing: -0.015em;
+  }
+
+  // Heading 4
+  &--h4 {
+    font-size: var(--ds-font-size-2xl);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-line-height-snug);
+    letter-spacing: -0.01em;
+  }
+
+  // Heading 5
+  &--h5 {
+    font-size: var(--ds-font-size-xl);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-line-height-normal);
+  }
+
+  // Heading 6
+  &--h6 {
+    font-size: var(--ds-font-size-lg);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-line-height-normal);
+  }
+
+  // Subtitle 1 - Larger subtitle
+  &--subtitle1 {
+    font-size: var(--ds-font-size-lg);
+    font-weight: var(--ds-font-weight-medium);
+    line-height: var(--ds-line-height-normal);
+    letter-spacing: 0.01em;
+  }
+
+  // Subtitle 2 - Smaller subtitle
+  &--subtitle2 {
+    font-size: var(--ds-font-size-base);
+    font-weight: var(--ds-font-weight-medium);
+    line-height: var(--ds-line-height-normal);
+    letter-spacing: 0.01em;
+  }
+
+  // Body 1 - Primary body text
+  &--body1 {
+    font-size: var(--ds-font-size-base);
+    font-weight: var(--ds-font-weight-regular);
+    line-height: var(--ds-line-height-relaxed);
+  }
+
+  // Body 2 - Secondary body text
+  &--body2 {
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-regular);
+    line-height: var(--ds-line-height-normal);
+  }
+
+  // Caption - Small helper text
+  &--caption {
+    font-size: var(--ds-font-size-xs);
+    font-weight: var(--ds-font-weight-regular);
+    line-height: var(--ds-line-height-normal);
+  }
+
+  // Overline - Uppercase labels
+  &--overline {
+    font-size: var(--ds-font-size-xs);
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-line-height-normal);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  // ==================== COLOR MODIFIERS ====================
+
+  &--color-primary {
+    color: var(--ds-color-text-primary);
+  }
+
+  &--color-secondary {
+    color: var(--ds-color-text-secondary);
+  }
+
+  &--color-tertiary {
+    color: var(--ds-color-text-tertiary);
+  }
+
+  &--color-inverse {
+    color: var(--ds-color-text-inverse);
+  }
+
+  &--color-inherit {
+    color: inherit;
+  }
+
+  // ==================== WEIGHT MODIFIERS ====================
+
+  &--weight-light {
+    font-weight: var(--ds-font-weight-light);
+  }
+
+  &--weight-regular {
+    font-weight: var(--ds-font-weight-regular);
+  }
+
+  &--weight-medium {
+    font-weight: var(--ds-font-weight-medium);
+  }
+
+  &--weight-semibold {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  &--weight-bold {
+    font-weight: var(--ds-font-weight-bold);
+  }
+
+  // ==================== ALIGNMENT MODIFIERS ====================
+
+  &--align-left {
+    text-align: left;
+  }
+
+  &--align-center {
+    text-align: center;
+  }
+
+  &--align-right {
+    text-align: right;
+  }
+
+  // ==================== TRUNCATE MODIFIER ====================
+
+  &--truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}

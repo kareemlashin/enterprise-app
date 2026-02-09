@@ -1,0 +1,63 @@
+// ============================================================
+// ICON ATOM COMPONENT - BEM STYLES
+// ============================================================
+
+.ds-icon {
+  // Base styles
+  display: inline-block;
+  vertical-align: middle;
+  fill: currentColor;
+  color: inherit;
+  flex-shrink: 0;
+  user-select: none;
+
+  // Ensure SVG fills the container
+  width: 100%;
+  height: 100%;
+
+  // Size Modifiers - Using CSS Custom Properties
+  &--xs {
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    min-height: 12px;
+  }
+
+  &--sm {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+  }
+
+  &--md {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+  }
+
+  &--lg {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  &--xl {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  // Accessibility
+  &[aria-hidden='true'] {
+    pointer-events: none;
+  }
+
+  // Smooth transitions for color changes
+  transition:
+    color var(--ds-duration-fast, 150ms) var(--ds-easing-standard, ease),
+    fill var(--ds-duration-fast, 150ms) var(--ds-easing-standard, ease);
+}

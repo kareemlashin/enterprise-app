@@ -1,0 +1,32 @@
+@mixin ds-text($size: 'base', $weight: 'regular') {
+  font-size: var(--ds-font-size-#{$size});
+  font-weight: var(--ds-font-weight-#{$weight});
+  line-height: var(--ds-line-height-normal);
+}
+
+@mixin ds-heading($level: 1) {
+  font-family: var(--ds-font-family-sans);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-tight);
+  color: var(--ds-color-text-primary);
+
+  @if $level == 1 { font-size: var(--ds-font-size-5xl); }
+  @else if $level == 2 { font-size: var(--ds-font-size-4xl); }
+  @else if $level == 3 { font-size: var(--ds-font-size-3xl); }
+  @else if $level == 4 { font-size: var(--ds-font-size-2xl); }
+  @else if $level == 5 { font-size: var(--ds-font-size-xl); }
+  @else if $level == 6 { font-size: var(--ds-font-size-lg); }
+}
+
+@mixin ds-body($size: 'base') {
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-#{$size});
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-normal);
+  color: var(--ds-color-text-primary);
+}
+
+@mixin ds-mono() {
+  font-family: var(--ds-font-family-mono);
+  font-size: var(--ds-font-size-sm);
+}

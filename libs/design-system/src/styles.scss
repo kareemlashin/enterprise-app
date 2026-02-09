@@ -1,0 +1,10 @@
+// ============================================================
+// DESIGN SYSTEM GLOBAL STYLES
+// Include this in the app's main styles.scss
+// ============================================================
+
+@use 'lib/themes/theme-light';
+@use 'lib/themes/theme-dark';
+@use 'lib/base/reset';
+@use 'lib/base/fonts';
+@use 'lib/base/global';

@@ -1,0 +1,200 @@
+// ============================================================
+// INPUT COMPONENT STYLES
+// BEM naming with CSS custom properties
+// ============================================================
+
+@use '../../../lib/tokens/colors' as *;
+@use '../../../lib/tokens/borders' as *;
+@use '../../../lib/tokens/spacing' as *;
+
+// --- CSS Custom Properties ---
+:root {
+  // Background colors
+  --ds-color-input-bg: #{map-get($ds-colors-light, 'color-input-bg')};
+
+  // Border colors
+  --ds-color-input-border: #{map-get($ds-colors-light, 'color-input-border')};
+  --ds-color-border-focus: #{map-get($ds-colors-light, 'color-border-focus')};
+  --ds-color-border-error: #{map-get($ds-colors-light, 'color-border-error')};
+
+  // Text colors
+  --ds-color-text-primary: #{map-get($ds-colors-light, 'color-text-primary')};
+  --ds-color-text-secondary: #{map-get($ds-colors-light, 'color-text-secondary')};
+  --ds-color-text-disabled: #{map-get($ds-colors-light, 'color-text-disabled')};
+
+  // Sizing
+  --ds-input-height-sm: 32px;
+  --ds-input-height-md: 40px;
+  --ds-input-height-lg: 48px;
+
+  // Spacing
+  --ds-input-padding-x-sm: #{map-get($ds-spacing, '3')};
+  --ds-input-padding-x-md: #{map-get($ds-spacing, '4')};
+  --ds-input-padding-x-lg: #{map-get($ds-spacing, '5')};
+
+  // Border
+  --ds-input-border-width: #{map-get($ds-border-widths, 'thin')};
+  --ds-input-border-radius: #{map-get($ds-border-radius, 'xl')};
+
+  // Focus ring
+  --ds-input-focus-ring-width: 3px;
+  --ds-input-focus-ring-offset: 0;
+  --ds-input-focus-ring-color: #{rgba(map-get($ds-colors-light, 'color-border-focus'), 0.2)};
+}
+
+[data-theme='dark'] {
+  --ds-color-input-bg: #{map-get($ds-colors-dark, 'color-input-bg')};
+  --ds-color-input-border: #{map-get($ds-colors-dark, 'color-input-border')};
+  --ds-color-border-focus: #{map-get($ds-colors-dark, 'color-border-focus')};
+  --ds-color-border-error: #{map-get($ds-colors-dark, 'color-border-error')};
+  --ds-color-text-primary: #{map-get($ds-colors-dark, 'color-text-primary')};
+  --ds-color-text-secondary: #{map-get($ds-colors-dark, 'color-text-secondary')};
+  --ds-color-text-disabled: #{map-get($ds-colors-dark, 'color-text-disabled')};
+  --ds-input-focus-ring-color: #{rgba(map-get($ds-colors-dark, 'color-border-focus'), 0.3)};
+}
+
+// --- Component Wrapper ---
+.ds-input-wrapper {
+  display: inline-block;
+  width: 100%;
+  position: relative;
+
+  &--disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+// --- Base Input Styles ---
+.ds-input {
+  // Layout
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  // Typography
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ds-color-text-primary);
+
+  // Background & Border
+  background-color: var(--ds-color-input-bg);
+  border: var(--ds-input-border-width) solid var(--ds-color-input-border);
+  border-radius: var(--ds-input-border-radius);
+
+  // Transitions
+  transition:
+    border-color 150ms ease-in-out,
+    box-shadow 150ms ease-in-out,
+    background-color 150ms ease-in-out;
+
+  // Remove default appearance
+  appearance: none;
+  outline: none;
+
+  // Placeholder
+  &::placeholder {
+    color: var(--ds-color-text-secondary);
+    opacity: 1;
+  }
+
+  // Hover state
+  &:hover:not(:disabled):not(:read-only) {
+    border-color: var(--ds-color-border-focus);
+  }
+
+  // Focus state
+  &:focus,
+  &--focused {
+    border-color: var(--ds-color-border-focus);
+    box-shadow:
+      0 0 0 var(--ds-input-focus-ring-offset) var(--ds-color-input-bg),
+      0 0 0 calc(var(--ds-input-focus-ring-offset) + var(--ds-input-focus-ring-width)) var(--ds-input-focus-ring-color);
+  }
+
+  // Disabled state
+  &:disabled,
+  &--disabled {
+    cursor: not-allowed;
+    color: var(--ds-color-text-disabled);
+    background-color: var(--ds-color-input-bg);
+    border-color: var(--ds-color-input-border);
+    opacity: 0.6;
+  }
+
+  // Readonly state
+  &:read-only,
+  &--readonly {
+    cursor: default;
+    background-color: var(--ds-color-input-bg);
+    border-color: var(--ds-color-input-border);
+    opacity: 0.8;
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  // Error state
+  &--error {
+    border-color: var(--ds-color-border-error);
+
+    &:focus {
+      border-color: var(--ds-color-border-error);
+      box-shadow:
+        0 0 0 var(--ds-input-focus-ring-offset) var(--ds-color-input-bg),
+        0 0 0 calc(var(--ds-input-focus-ring-offset) + var(--ds-input-focus-ring-width)) #{rgba(map-get($ds-colors-light, 'color-border-error'), 0.2)};
+    }
+
+    [data-theme='dark'] & {
+      &:focus {
+        box-shadow:
+          0 0 0 var(--ds-input-focus-ring-offset) var(--ds-color-input-bg),
+          0 0 0 calc(var(--ds-input-focus-ring-offset) + var(--ds-input-focus-ring-width)) #{rgba(map-get($ds-colors-dark, 'color-border-error'), 0.3)};
+      }
+    }
+  }
+
+  // --- Size Modifiers ---
+  &--sm {
+    height: var(--ds-input-height-sm);
+    padding: 0 var(--ds-input-padding-x-sm);
+    font-size: 0.8125rem;
+  }
+
+  &--md {
+    height: var(--ds-input-height-md);
+    padding: 0 var(--ds-input-padding-x-md);
+    font-size: 0.875rem;
+  }
+
+  &--lg {
+    height: var(--ds-input-height-lg);
+    padding: 0 var(--ds-input-padding-x-lg);
+    font-size: 1rem;
+  }
+
+  // --- Input Type Specific Styles ---
+  &[type='search'] {
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      appearance: none;
+    }
+  }
+
+  &[type='number'] {
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+}
+
+// --- Accessibility ---
+@media (prefers-reduced-motion: reduce) {
+  .ds-input {
+    transition: none;
+  }
+}

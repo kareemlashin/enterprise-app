@@ -1,0 +1,17 @@
+@mixin ds-grid($columns: 12, $gap: '4') {
+  display: grid;
+  grid-template-columns: repeat(#{$columns}, 1fr);
+  gap: var(--ds-spacing-#{$gap});
+}
+
+@mixin ds-grid-auto-fill($min-width: 250px, $gap: '4') {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(#{$min-width}, 1fr));
+  gap: var(--ds-spacing-#{$gap});
+}
+
+@mixin ds-grid-auto-fit($min-width: 250px, $gap: '4') {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(#{$min-width}, 1fr));
+  gap: var(--ds-spacing-#{$gap});
+}

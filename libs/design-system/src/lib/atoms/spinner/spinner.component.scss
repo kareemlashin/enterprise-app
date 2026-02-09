@@ -1,0 +1,103 @@
+// ============================================================
+// SPINNER COMPONENT - BEM SCSS
+// ============================================================
+
+@use '../../tokens/colors' as *;
+@use '../../tokens/transitions' as *;
+
+// --- Base Spinner ---
+.ds-spinner {
+  display: inline-block;
+  animation: ds-spinner-rotate 1s linear infinite;
+  flex-shrink: 0;
+}
+
+// --- Size Modifiers ---
+.ds-spinner--xs {
+  width: 14px;
+  height: 14px;
+}
+
+.ds-spinner--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.ds-spinner--md {
+  width: 24px;
+  height: 24px;
+}
+
+.ds-spinner--lg {
+  width: 32px;
+  height: 32px;
+}
+
+// --- Spinner Circle Elements ---
+.ds-spinner__circle {
+  &--track {
+    stroke: currentColor;
+    opacity: 0.2;
+  }
+
+  &--animated {
+    stroke: currentColor;
+    stroke-dasharray: 80;
+    stroke-dashoffset: 60;
+    transform-origin: center;
+    animation: ds-spinner-dash 1.5s ease-in-out infinite;
+  }
+}
+
+// --- Color Modifiers ---
+.ds-spinner--primary {
+  .ds-spinner__circle--track {
+    stroke: var(--ds-color-primary);
+  }
+
+  .ds-spinner__circle--animated {
+    stroke: var(--ds-color-primary);
+  }
+}
+
+.ds-spinner--white {
+  .ds-spinner__circle--track {
+    stroke: var(--ds-color-text-inverse);
+  }
+
+  .ds-spinner__circle--animated {
+    stroke: var(--ds-color-text-inverse);
+  }
+}
+
+.ds-spinner--current {
+  // Uses currentColor from parent context
+  // No additional color overrides needed
+}
+
+// --- Animations ---
+
+// Rotation animation
+@keyframes ds-spinner-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Dash animation for the circle
+@keyframes ds-spinner-dash {
+  0% {
+    stroke-dashoffset: 80;
+  }
+  50% {
+    stroke-dashoffset: 20;
+    transform: rotate(135deg);
+  }
+  100% {
+    stroke-dashoffset: 80;
+    transform: rotate(450deg);
+  }
+}
