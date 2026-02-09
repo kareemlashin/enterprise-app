@@ -1,18 +1,45 @@
 import {
   ApplicationConfig,
-  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withViewTransitions,
+} from '@angular/router';
+import {
+  provideHttpClient,
+  withFetch,
+  withInterceptors,
+} from '@angular/common/http';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
 import { appRoutes } from './app.routes';
 import {
-  provideClientHydration,
-  withEventReplay,
-} from '@angular/platform-browser';
+  authTokenInterceptor,
+  errorHandlingInterceptor,
+  loadingInterceptor,
+} from '@enterprise/shared/data-access';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideClientHydration(withEventReplay()),
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(appRoutes),
+    provideZonelessChangeDetection(),
+    provideRouter(
+      appRoutes,
+      withComponentInputBinding(),
+      withViewTransitions()
+    ),
+    provideHttpClient(
+      withFetch(),
+      withInterceptors([
+        authTokenInterceptor,
+        loadingInterceptor,
+        errorHandlingInterceptor,
+      ])
+    ),
+    provideAnimationsAsync(),
+    provideStore(),
+    provideEffects(),
   ],
 };
