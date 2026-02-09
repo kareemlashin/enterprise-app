@@ -7,3 +7,7 @@ export * from './lib/api-response.model';
 export * from './lib/settings.model';
 export * from './lib/audit-log.model';
 export * from './lib/dashboard.model';
+export * from './lib/project.model';
+export * from './lib/calendar-event.model';
+export * from './lib/integration.model';
+export * from './lib/activity-event.model';
