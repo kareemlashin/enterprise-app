@@ -1,0 +1,291 @@
+<div class="overview">
+  <!-- Page Header -->
+  <div class="overview__header">
+    <h1 class="overview__title">Overview</h1>
+    <div class="overview__actions">
+      <button class="overview__btn overview__btn--outline">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 10v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-3"/>
+          <path d="M4.5 6.5 8 10l3.5-3.5M8 10V2"/>
+        </svg>
+        Export
+      </button>
+      <button class="overview__btn overview__btn--outline">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2.5" width="12" height="11" rx="1.5"/>
+          <path d="M2 6h12M5 2.5V4M11 2.5V4"/>
+        </svg>
+        September, 2024
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5l3 3 3-3"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Grid: Content + Sidebar -->
+  <div class="overview__grid">
+    <!-- Left Column -->
+    <div class="overview__main">
+      <!-- Hero CTA Card -->
+      <div class="hero-card">
+        <div class="hero-card__content">
+          <div class="hero-card__illustration">
+            <svg width="160" height="140" viewBox="0 0 160 140" fill="none">
+              <circle cx="80" cy="70" r="50" fill="#f9f9f9" stroke="#e1e3ea" stroke-width="1"/>
+              <path d="M65 95V55h20c3 0 5.5 1 7.3 2.5 1.8 1.8 2.7 4 2.7 6.5 0 1.8-.5 3.4-1.4 4.7-.9 1.3-2.2 2.3-3.6 2.9 1.6.5 3 1.4 4.2 3 1.1 1.4 1.6 3.2 1.6 5.2 0 2.9-.9 5.2-2.8 6.8-1.8 1.8-4.3 2.5-7.5 2.5H65z" fill="#1e1e2d"/>
+              <!-- Stars/sparkle decorations -->
+              <circle cx="50" cy="40" r="2" fill="#f59e0b"/>
+              <circle cx="115" cy="35" r="1.5" fill="#6366f1"/>
+              <path d="M100 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#f59e0b"/>
+              <path d="M55 25l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5 1.5-3.5z" fill="#6366f1"/>
+              <!-- Hand/fist -->
+              <path d="M82 42c0-2 1.5-3.5 3.5-3.5S89 40 89 42v8h-7v-8z" fill="#e8a87c"/>
+              <path d="M75 48c0-2 1.5-3.5 3.5-3.5S82 46 82 48v10h-7V48z" fill="#e8a87c"/>
+            </svg>
+          </div>
+          <h2 class="hero-card__title">Swift Setup for New Teams</h2>
+          <p class="hero-card__desc">Enhance team formation and management with easy-to-use tools for communication, task organization, and progress tracking, all in one place.</p>
+          <button class="hero-card__btn">Create Team</button>
+        </div>
+      </div>
+
+      <!-- Teams Table -->
+      <div class="teams-section">
+        <div class="teams-section__header">
+          <h2 class="teams-section__title">Teams</h2>
+          <div class="teams-section__search">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7" cy="7" r="5"/>
+              <path d="m14 14-3.5-3.5"/>
+            </svg>
+            <input type="text" class="teams-section__search-input" placeholder="Search Teams" />
+          </div>
+        </div>
+
+        <div class="teams-table">
+          <table>
+            <thead>
+              <tr>
+                <th class="teams-table__check"><input type="checkbox" /></th>
+                <th class="teams-table__sortable">Team
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M3 5l3-3 3 3M3 7l3 3 3-3"/>
+                  </svg>
+                </th>
+                <th class="teams-table__sortable">Rating
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M3 5l3-3 3 3M3 7l3 3 3-3"/>
+                  </svg>
+                </th>
+                <th class="teams-table__sortable">Last Modified
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M3 5l3-3 3 3M3 7l3 3 3-3"/>
+                  </svg>
+                </th>
+                <th class="teams-table__sortable">Members
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M3 5l3-3 3 3M3 7l3 3 3-3"/>
+                  </svg>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (isLoading()) {
+                @for (i of [1,2,3,4]; track i) {
+                  <tr>
+                    <td><ds-skeleton width="16px" height="16px" /></td>
+                    <td><ds-skeleton width="70%" height="14px" /></td>
+                    <td><ds-skeleton width="80px" height="14px" /></td>
+                    <td><ds-skeleton width="90px" height="14px" /></td>
+                    <td><ds-skeleton width="60px" height="28px" /></td>
+                  </tr>
+                }
+              } @else {
+                @for (team of teams(); track team.id) {
+                  <tr>
+                    <td class="teams-table__check"><input type="checkbox" /></td>
+                    <td>
+                      <div class="teams-table__team">
+                        <span class="teams-table__team-name">{{ team.name }}</span>
+                        <span class="teams-table__team-desc">{{ team.description }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="teams-table__rating">
+                        @for (filled of getStarArray(team.rating); track $index) {
+                          <svg width="14" height="14" viewBox="0 0 14 14" [class.teams-table__star--filled]="filled" [class.teams-table__star--empty]="!filled">
+                            <path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.3l-3.7 2 .7-4.1-3-2.9 4.2-.7L7 1z" [attr.fill]="filled ? '#f59e0b' : '#e1e3ea'" stroke="none"/>
+                          </svg>
+                        }
+                      </div>
+                    </td>
+                    <td class="teams-table__date">{{ team.lastModified }}</td>
+                    <td>
+                      <div class="teams-table__members">
+                        @for (member of getVisibleMembers(team); track member.id) {
+                          <div class="teams-table__member-avatar" [style.background]="member.color" [attr.title]="member.name">
+                            {{ member.name.charAt(0) }}
+                          </div>
+                        }
+                        @if (getMemberOverflow(team) > 0) {
+                          <div class="teams-table__member-overflow">+{{ getMemberOverflow(team) }}</div>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="teams-pagination">
+          <div class="teams-pagination__left">
+            <span>Show</span>
+            <select class="teams-pagination__select">
+              <option>5</option>
+              <option>10</option>
+              <option>25</option>
+            </select>
+            <span>per page</span>
+          </div>
+          <div class="teams-pagination__right">
+            <span class="teams-pagination__info">1-4 of 4</span>
+            <div class="teams-pagination__controls">
+              <button class="teams-pagination__btn" disabled>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 3L5 7l4 4"/>
+                </svg>
+              </button>
+              <span class="teams-pagination__page teams-pagination__page--active">1</span>
+              <button class="teams-pagination__btn" disabled>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 3l4 4-4 4"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="overview__sidebar">
+      <!-- Highlights Card -->
+      <div class="highlights-card">
+        <div class="highlights-card__header">
+          <h3 class="highlights-card__title">Highlights</h3>
+          <button class="highlights-card__menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <circle cx="8" cy="3" r="1.25"/>
+              <circle cx="8" cy="8" r="1.25"/>
+              <circle cx="8" cy="13" r="1.25"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="highlights-card__sales">
+          <span class="highlights-card__sales-label">All time sales</span>
+          <div class="highlights-card__sales-row">
+            <span class="highlights-card__sales-value">$295.7k</span>
+            <span class="highlights-card__sales-badge">+2.7%</span>
+          </div>
+        </div>
+
+        <!-- Stacked bar -->
+        <div class="highlights-card__bar">
+          <div class="highlights-card__bar-segment" style="width: 55%; background: #17c653;"></div>
+          <div class="highlights-card__bar-segment" style="width: 30%; background: #f1416c;"></div>
+          <div class="highlights-card__bar-segment" style="width: 15%; background: #7239ea;"></div>
+        </div>
+
+        <div class="highlights-card__legend">
+          <span class="highlights-card__legend-item"><span class="highlights-card__legend-dot" style="background: #17c653;"></span> Metronic</span>
+          <span class="highlights-card__legend-item"><span class="highlights-card__legend-dot" style="background: #f1416c;"></span> Bundle</span>
+          <span class="highlights-card__legend-item"><span class="highlights-card__legend-dot" style="background: #7239ea;"></span> MetronicNest</span>
+        </div>
+
+        <!-- Channel breakdown -->
+        <div class="highlights-card__channels">
+          @for (item of highlights(); track item.channel) {
+            <div class="highlights-card__channel">
+              <div class="highlights-card__channel-icon">
+                @switch (item.icon) {
+                  @case ('globe') {
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="8" cy="8" r="6"/>
+                      <path d="M2 8h12M8 2c2 2 3 4 3 6s-1 4-3 6c-2-2-3-4-3-6s1-4 3-6z"/>
+                    </svg>
+                  }
+                  @case ('facebook') {
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="8" cy="8" r="6"/>
+                      <path d="M10 5.5H9a1.5 1.5 0 0 0-1.5 1.5v7M6 9h4.5"/>
+                    </svg>
+                  }
+                  @case ('instagram') {
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="2.5" width="11" height="11" rx="3"/>
+                      <circle cx="8" cy="8" r="2.5"/>
+                      <circle cx="11.25" cy="4.75" r="0.5" fill="currentColor"/>
+                    </svg>
+                  }
+                  @case ('google') {
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="8" cy="8" r="6"/>
+                      <path d="M8 5a3 3 0 0 1 2.8 4H8"/>
+                    </svg>
+                  }
+                  @case ('store') {
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 6l1.5-3.5h9L14 6"/>
+                      <path d="M2 6v7.5h12V6"/>
+                      <path d="M6.5 13.5v-4h3v4"/>
+                    </svg>
+                  }
+                }
+              </div>
+              <span class="highlights-card__channel-name">{{ item.channel }}</span>
+              <span class="highlights-card__channel-amount">{{ formatCurrency(item.amount) }}</span>
+              <span class="highlights-card__channel-change" [class.highlights-card__channel-change--up]="item.changeType === 'increase'" [class.highlights-card__channel-change--down]="item.changeType === 'decrease'">
+                {{ item.changeType === 'increase' ? '\u2191' : '\u2193' }} {{ item.change }}%
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Block List Card -->
+      <div class="block-card">
+        <h3 class="block-card__title">Block List</h3>
+        <p class="block-card__desc">Users on the block list are unable to send chat requests or messages to you anymore, ever, or again</p>
+
+        <div class="block-card__input-row">
+          <input type="text" class="block-card__input" placeholder="Block new user" />
+          <button class="block-card__add-btn">Add</button>
+        </div>
+
+        <div class="block-card__list">
+          @for (user of blockedUsers(); track user.id) {
+            <div class="block-card__user">
+              <div class="block-card__user-avatar" [style.background]="user.color || '#e8e5ff'">
+                {{ user.name.charAt(0) }}
+              </div>
+              <div class="block-card__user-info">
+                <span class="block-card__user-name">{{ user.name }}</span>
+                <span class="block-card__user-commits">{{ user.commits }} commits</span>
+              </div>
+              <button class="block-card__remove-btn" title="Remove">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h8M5.5 4V3a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v1M10 4l-.5 7a1 1 0 0 1-1 .9H5.5a1 1 0 0 1-1-.9L4 4"/>
+                </svg>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

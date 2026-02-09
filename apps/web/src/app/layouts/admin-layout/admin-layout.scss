@@ -1,0 +1,693 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f9f9f9;
+
+  &--collapsed {
+    .sidebar { width: 70px; }
+    .main { margin-left: 70px; }
+  }
+}
+
+// ---- Sidebar (Light Metronic Style) ----
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 265px;
+  background: #fff;
+  border-right: 1px solid #f1f1f4;
+  display: flex;
+  flex-direction: column;
+  transition: width 200ms ease;
+  z-index: 100;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.25rem;
+    min-height: 64px;
+    cursor: pointer;
+  }
+
+  &__logo {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: #1e1e2d;
+    color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg { display: block; }
+  }
+
+  &__brand {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    color: #1e1e2d;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+    flex: 1;
+  }
+
+  &__brand-chevron {
+    color: #99a1b7;
+    flex-shrink: 0;
+  }
+
+  // ---- Search ----
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0 0.75rem 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #f9f9f9;
+    border: 1px solid #f1f1f4;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 150ms ease;
+
+    &:hover {
+      border-color: #dbdfe9;
+    }
+  }
+
+  &__search-icon {
+    color: #99a1b7;
+    flex-shrink: 0;
+  }
+
+  &__search-text {
+    flex: 1;
+    font-size: 0.8125rem;
+    color: #99a1b7;
+    font-weight: 500;
+  }
+
+  &__search-shortcut {
+    font-size: 0.6875rem;
+    color: #b5b5c3;
+    background: #fff;
+    border: 1px solid #f1f1f4;
+    border-radius: 4px;
+    padding: 0.125rem 0.375rem;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  // ---- Navigation ----
+  &__nav {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow-y: auto;
+    min-height: 0;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb { background: #e1e3ea; border-radius: 4px; }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    color: #4b5675;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 150ms ease;
+    white-space: nowrap;
+    border: none;
+    background: none;
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+
+    &:hover {
+      background-color: #f9f9f9;
+      color: #1e1e2d;
+    }
+
+    &--active {
+      background-color: #f1f1f4;
+      color: #1e1e2d;
+      font-weight: 600;
+    }
+
+    &--parent {
+      .sidebar__chevron {
+        transition: transform 200ms ease;
+      }
+    }
+  }
+
+  &__group--open {
+    .sidebar__link--parent .sidebar__chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      display: block;
+      stroke-width: 1.5;
+    }
+  }
+
+  &__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+
+  &__chevron {
+    color: #99a1b7;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  // ---- Children links ----
+  &__children {
+    padding-left: 2.375rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: 2px;
+  }
+
+  &__child-link {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #78829d;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 150ms ease;
+
+    &:hover {
+      color: #1e1e2d;
+    }
+
+    &--active {
+      color: #1e1e2d;
+      font-weight: 600;
+    }
+  }
+
+  // ---- Sections (Spaces, Favorites) ----
+  &__section {
+    padding: 0 0.75rem;
+    margin-top: 0.25rem;
+
+    &--last {
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  &__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.625rem 0.375rem 0.375rem;
+  }
+
+  &__section-title {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #99a1b7;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &__section-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    color: #99a1b7;
+    cursor: pointer;
+    transition: all 150ms ease;
+
+    &:hover {
+      background: #f1f1f4;
+      color: #4b5675;
+    }
+
+    svg { display: block; }
+  }
+
+  &__space-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.4375rem 0.625rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+
+    &:hover {
+      background-color: #f9f9f9;
+    }
+  }
+
+  &__space-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &__space-name {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #4b5675;
+  }
+
+  // ---- Footer ----
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border-top: 1px solid #f1f1f4;
+    margin-top: auto;
+  }
+
+  &__footer-avatar {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    background: #e8e5ff;
+    color: #6366f1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.75rem;
+    margin-right: auto;
+  }
+
+  &__footer-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: #99a1b7;
+    cursor: pointer;
+    transition: all 150ms ease;
+
+    svg { display: block; }
+
+    &:hover {
+      background: #f1f1f4;
+      color: #4b5675;
+    }
+  }
+
+  &__flip {
+    transform: rotate(180deg);
+  }
+}
+
+// ---- Main Content ----
+.main {
+  flex: 1;
+  margin-left: 265px;
+  transition: margin-left 200ms ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// ---- Navbar ----
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 1.5rem;
+  background-color: #fff;
+  border-bottom: 1px solid #f1f1f4;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: #78829d;
+    cursor: pointer;
+    padding: 0.375rem;
+    border-radius: 6px;
+    transition: all 150ms ease;
+
+    svg { display: block; }
+
+    &:hover {
+      background-color: #f9f9f9;
+      color: #1e1e2d;
+    }
+
+    @media (max-width: 768px) {
+      display: flex;
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  &__icon-btn {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: #78829d;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 100ms ease;
+    text-decoration: none;
+
+    svg { display: block; }
+
+    &:hover {
+      background-color: #f9f9f9;
+      color: #1e1e2d;
+    }
+
+    &--danger:hover {
+      color: #f1416c;
+      background-color: #fff5f8;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 16px;
+    height: 16px;
+    background: #f1416c;
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 20px;
+    background: #f1f1f4;
+    margin: 0 0.25rem;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.375rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+
+    &:hover {
+      background: #f9f9f9;
+    }
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    background: #e8e5ff;
+    color: #6366f1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8125rem;
+  }
+
+  &__user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__username {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #1e1e2d;
+  }
+
+  &__role {
+    font-size: 0.6875rem;
+    color: #99a1b7;
+  }
+}
+
+// ---- Content Area ----
+.content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+// ---- App Footer (Metronic style) ----
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #f1f1f4;
+  font-size: 0.8125rem;
+  color: #99a1b7;
+
+  &__copy {
+    font-weight: 500;
+  }
+
+  &__links {
+    display: flex;
+    gap: 1.25rem;
+
+    a {
+      color: #78829d;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 150ms ease;
+
+      &:hover {
+        color: #1e1e2d;
+      }
+    }
+  }
+}
+
+// ---- Dark Mode ----
+:host-context([data-theme='dark']) {
+  .admin-layout {
+    background-color: #0f1014;
+  }
+
+  .sidebar {
+    background: #1b1c22;
+    border-right-color: #2a2b32;
+
+    &__logo {
+      background: #6366f1;
+    }
+
+    &__brand {
+      color: #f5f5f5;
+    }
+
+    &__brand-chevron {
+      color: #636674;
+    }
+
+    &__search {
+      background: #15161b;
+      border-color: #2a2b32;
+
+      &:hover { border-color: #3f4047; }
+    }
+
+    &__search-icon { color: #636674; }
+    &__search-text { color: #636674; }
+
+    &__search-shortcut {
+      color: #636674;
+      background: #1b1c22;
+      border-color: #2a2b32;
+    }
+
+    &__nav {
+      &::-webkit-scrollbar-thumb { background: #3f4047; }
+    }
+
+    &__link {
+      color: #9a9cae;
+
+      &:hover {
+        background-color: #1f2028;
+        color: #f5f5f5;
+      }
+
+      &--active {
+        background-color: #1f2028;
+        color: #f5f5f5;
+      }
+    }
+
+    &__chevron { color: #636674; }
+
+    &__child-link {
+      color: #636674;
+
+      &:hover { color: #f5f5f5; }
+      &--active { color: #f5f5f5; }
+    }
+
+    &__section-title { color: #636674; }
+
+    &__section-action {
+      color: #636674;
+      &:hover {
+        background: #1f2028;
+        color: #9a9cae;
+      }
+    }
+
+    &__space-link:hover {
+      background-color: #1f2028;
+    }
+
+    &__space-name { color: #9a9cae; }
+
+    &__footer {
+      border-top-color: #2a2b32;
+    }
+
+    &__footer-avatar {
+      background: #2d2b55;
+      color: #818cf8;
+    }
+
+    &__footer-btn {
+      color: #636674;
+      &:hover {
+        background: #1f2028;
+        color: #9a9cae;
+      }
+    }
+  }
+
+  .navbar {
+    background-color: #1b1c22;
+    border-bottom-color: #2a2b32;
+
+    &__menu-btn {
+      color: #636674;
+      &:hover {
+        background-color: #1f2028;
+        color: #f5f5f5;
+      }
+    }
+
+    &__icon-btn {
+      color: #636674;
+      &:hover {
+        background-color: #1f2028;
+        color: #f5f5f5;
+      }
+      &--danger:hover {
+        color: #f1416c;
+        background-color: rgba(241, 65, 108, 0.1);
+      }
+    }
+
+    &__divider { background: #2a2b32; }
+
+    &__user:hover { background: #1f2028; }
+
+    &__avatar {
+      background: #2d2b55;
+      color: #818cf8;
+    }
+
+    &__username { color: #f5f5f5; }
+    &__role { color: #636674; }
+  }
+
+  .app-footer {
+    border-top-color: #2a2b32;
+    color: #636674;
+
+    a {
+      color: #636674;
+      &:hover { color: #f5f5f5; }
+    }
+  }
+}
+
+// ---- Responsive ----
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 260px !important;
+  }
+
+  .main {
+    margin-left: 0 !important;
+  }
+}

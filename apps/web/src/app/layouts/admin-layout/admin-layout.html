@@ -1,0 +1,215 @@
+<div class="admin-layout" [class.admin-layout--collapsed]="sidebarCollapsed()">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <!-- Header: Logo + Brand -->
+    <div class="sidebar__header">
+      <div class="sidebar__logo">
+        <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+          <path d="M12 28V12h10.5c1.7 0 3 .5 4 1.4 1 1 1.5 2.2 1.5 3.6 0 1-.3 1.9-.8 2.6-.5.7-1.2 1.3-2 1.6.9.3 1.7.8 2.3 1.7.6.8.9 1.8.9 2.9 0 1.6-.5 2.9-1.6 3.8-1 1-2.4 1.4-4.2 1.4H12zm4-9.5h6c.7 0 1.3-.2 1.7-.6.5-.4.7-1 .7-1.6 0-.7-.2-1.2-.7-1.6-.4-.4-1-.6-1.7-.6h-6v4.4zm0 6.5h6.5c.8 0 1.4-.2 1.9-.7.5-.4.7-1 .7-1.7 0-.7-.2-1.3-.7-1.7-.5-.5-1.1-.7-1.9-.7H16V25z" fill="currentColor"/>
+        </svg>
+      </div>
+      @if (!sidebarCollapsed()) {
+        <span class="sidebar__brand">Enterprise</span>
+        <svg class="sidebar__brand-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6l4 4 4-4"/>
+        </svg>
+      }
+    </div>
+
+    <!-- Search -->
+    @if (!sidebarCollapsed()) {
+      <div class="sidebar__search">
+        <svg class="sidebar__search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7" cy="7" r="5"/>
+          <path d="m14 14-3.5-3.5"/>
+        </svg>
+        <span class="sidebar__search-text">Search</span>
+        <span class="sidebar__search-shortcut">cmd + /</span>
+      </div>
+    }
+
+    <!-- Navigation -->
+    <nav class="sidebar__nav">
+      @for (item of navItems; track item.path) {
+        @if (item.children) {
+          <div class="sidebar__group" [class.sidebar__group--open]="isSectionExpanded(item.label)">
+            <button class="sidebar__link sidebar__link--parent" (click)="toggleSection(item.label)">
+              <span class="sidebar__icon">
+                @switch (item.icon) {
+                  @case ('users') {
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="6.5" cy="5.5" r="2.5"/>
+                      <path d="M1 15.5v-.5a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v.5"/>
+                      <circle cx="13.5" cy="5.5" r="2"/>
+                      <path d="M14 11h1a3 3 0 0 1 3 3v1"/>
+                    </svg>
+                  }
+                  @case ('settings') {
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="9" r="2.25"/>
+                      <path d="M14.6 11.5a1 1 0 0 0 .2 1.1l.1.1a1.25 1.25 0 1 1-1.8 1.8l-.1-.1a1 1 0 0 0-1.1-.2 1 1 0 0 0-.6.9v.2a1.25 1.25 0 0 1-2.5 0v-.1a1 1 0 0 0-.7-.9 1 1 0 0 0-1.1.2l-.1.1a1.25 1.25 0 1 1-1.8-1.8l.1-.1a1 1 0 0 0 .2-1.1 1 1 0 0 0-.9-.6h-.2a1.25 1.25 0 0 1 0-2.5h.1a1 1 0 0 0 .9-.7 1 1 0 0 0-.2-1.1l-.1-.1a1.25 1.25 0 1 1 1.8-1.8l.1.1a1 1 0 0 0 1.1.2h.1a1 1 0 0 0 .6-.9v-.2a1.25 1.25 0 0 1 2.5 0v.1a1 1 0 0 0 .6.9 1 1 0 0 0 1.1-.2l.1-.1a1.25 1.25 0 1 1 1.8 1.8l-.1.1a1 1 0 0 0-.2 1.1v.1a1 1 0 0 0 .9.6h.2a1.25 1.25 0 0 1 0 2.5h-.1a1 1 0 0 0-.9.7z"/>
+                    </svg>
+                  }
+                  @case ('shield') {
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 1.5 2.5 4.5v4C2.5 12.7 5.3 15.5 9 16.5c3.7-1 6.5-3.8 6.5-8V4.5L9 1.5z"/>
+                      <path d="m6.5 9 2 2 3-3.5"/>
+                    </svg>
+                  }
+                }
+              </span>
+              @if (!sidebarCollapsed()) {
+                <span class="sidebar__label">{{ item.label }}</span>
+                <svg class="sidebar__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 5.5l3 3 3-3"/>
+                </svg>
+              }
+            </button>
+            @if (isSectionExpanded(item.label) && !sidebarCollapsed()) {
+              <div class="sidebar__children">
+                @for (child of item.children; track child.path) {
+                  <a class="sidebar__child-link" [routerLink]="child.path" routerLinkActive="sidebar__child-link--active" [routerLinkActiveOptions]="{ exact: true }">
+                    {{ child.label }}
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        } @else {
+          <a class="sidebar__link" [routerLink]="item.path" routerLinkActive="sidebar__link--active">
+            <span class="sidebar__icon">
+              @switch (item.icon) {
+                @case ('overview') {
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1.5" y="1.5" width="6" height="6" rx="1.5"/>
+                    <rect x="10.5" y="1.5" width="6" height="6" rx="1.5"/>
+                    <rect x="1.5" y="10.5" width="6" height="6" rx="1.5"/>
+                    <rect x="10.5" y="10.5" width="6" height="6" rx="1.5"/>
+                  </svg>
+                }
+                @case ('bell') {
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 1.5a4.5 4.5 0 0 0-4.5 4.5v3L3 11.5a.5.5 0 0 0 .4.7h11.2a.5.5 0 0 0 .4-.7L13.5 9V6A4.5 4.5 0 0 0 9 1.5z"/>
+                    <path d="M7.5 12.5a1.5 1.5 0 0 0 3 0"/>
+                  </svg>
+                }
+              }
+            </span>
+            @if (!sidebarCollapsed()) {
+              <span class="sidebar__label">{{ item.label }}</span>
+            }
+          </a>
+        }
+      }
+    </nav>
+
+    <!-- Spaces Section -->
+    @if (!sidebarCollapsed()) {
+      <div class="sidebar__section">
+        <div class="sidebar__section-header">
+          <span class="sidebar__section-title">Spaces</span>
+          <button class="sidebar__section-action" aria-label="Add space">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M7 2v10M2 7h10"/>
+            </svg>
+          </button>
+        </div>
+        @for (space of spaces; track space.id) {
+          <a class="sidebar__space-link" href="javascript:void(0)">
+            <span class="sidebar__space-dot" [style.background]="space.color"></span>
+            <span class="sidebar__space-name">{{ space.name }}</span>
+          </a>
+        }
+      </div>
+
+      <!-- Favorites Section -->
+      <div class="sidebar__section sidebar__section--last">
+        <div class="sidebar__section-header">
+          <span class="sidebar__section-title">Favorites</span>
+        </div>
+      </div>
+    }
+
+    <!-- Footer -->
+    <div class="sidebar__footer">
+      @if (!sidebarCollapsed()) {
+        <div class="sidebar__footer-avatar">{{ auth.currentUser()?.firstName?.charAt(0) || 'U' }}</div>
+      }
+      <button class="sidebar__footer-btn" (click)="theme.toggle()" [attr.title]="theme.isDark() ? 'Light mode' : 'Dark mode'">
+        @if (theme.isDark()) {
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="8" r="3"/>
+            <path d="M8 1.5v1M8 13.5v1M3 3l.7.7M12.3 12.3l.7.7M1.5 8h1M13.5 8h1M3 13l.7-.7M12.3 3.7l.7-.7"/>
+          </svg>
+        } @else {
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.6 10.7A6.5 6.5 0 0 1 5.3 2.4a6.5 6.5 0 1 0 8.3 8.3z"/>
+          </svg>
+        }
+      </button>
+      <button class="sidebar__footer-btn" (click)="toggleSidebar()" [attr.aria-label]="sidebarCollapsed() ? 'Expand' : 'Collapse'">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" [class.sidebar__flip]="sidebarCollapsed()">
+          <path d="M10 3 5 8l5 5"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main">
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="navbar__left">
+        <button class="navbar__menu-btn" (click)="toggleSidebar()" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M3 5h14M3 10h14M3 15h14"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="navbar__right">
+        <a class="navbar__icon-btn" routerLink="/notifications" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2a5 5 0 0 0-5 5v3l-1.7 2.6a.5.5 0 0 0 .4.8h12.6a.5.5 0 0 0 .4-.8L15 10V7a5 5 0 0 0-5-5z"/>
+            <path d="M8 14a2 2 0 0 0 4 0"/>
+          </svg>
+          <span class="navbar__badge">3</span>
+        </a>
+
+        <div class="navbar__divider"></div>
+
+        <div class="navbar__user">
+          <div class="navbar__avatar">{{ auth.currentUser()?.firstName?.charAt(0) || 'U' }}</div>
+          @if (auth.currentUser(); as user) {
+            <div class="navbar__user-info">
+              <span class="navbar__username">{{ user.firstName }} {{ user.lastName }}</span>
+              <span class="navbar__role">Administrator</span>
+            </div>
+          }
+        </div>
+
+        <button class="navbar__icon-btn navbar__icon-btn--danger" (click)="logout()" title="Sign out">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3"/>
+            <path d="m11 14 4-4-4-4M17 10H7"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="content">
+      <router-outlet />
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span class="app-footer__copy">2026&copy; Enterprise Inc.</span>
+      <div class="app-footer__links">
+        <a href="javascript:void(0)">Docs</a>
+        <a href="javascript:void(0)">FAQ</a>
+        <a href="javascript:void(0)">Support</a>
+      </div>
+    </footer>
+  </div>
+</div>
